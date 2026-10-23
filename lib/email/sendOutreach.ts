@@ -73,7 +73,10 @@ export async function sendOutreach(
         subject: content.subject,
         html: content.html,
         ...(content.text ? { text: content.text } : {}),
-        headers: { "List-Unsubscribe": "<mailto:derrest@cityactivations.com?subject=Unsubscribe>" },
+        headers: {
+          "List-Unsubscribe": `<${(process.env.NEXT_PUBLIC_SITE_URL || "https://cityactivations.com").trim().replace(/\/+$/, "")}/api/unsubscribe?id=${encodeURIComponent(prospect.id)}>, <mailto:derrest@cityactivations.com?subject=Unsubscribe>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
         tags: [
           { name: "prospect_id", value: tagValue(prospect.id) },
           { name: "template", value: tagValue(template) },

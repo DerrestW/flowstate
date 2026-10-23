@@ -2,7 +2,7 @@
 // Email-client-safe: table layout, inline styles, no web fonts, no background images.
 // Images and the info packet are served from the live site (public/email, public/urban-slide-info-packet.pdf).
 
-export type OutreachContact = { name?: string | null; city?: string | null; state?: string | null };
+export type OutreachContact = { id?: string | null; name?: string | null; city?: string | null; state?: string | null };
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://cityactivations.com").trim().replace(/\/+$/, "");
 const PHONE = "(713) 376-8521";
@@ -10,7 +10,8 @@ const PHONE = "(713) 376-8521";
 const FB = `${SITE}/go/facebook`;
 const PACKET = `${SITE}/urban-slide-info-packet.pdf`;
 const ADDRESS = process.env.COMPANY_MAILING_ADDRESS || "FlowState Experiences · 17336 W Little York Rd, Houston, TX 77084";
-const UNSUB = "mailto:derrest@cityactivations.com?subject=Unsubscribe";
+const unsubUrl = (id?: string | null) =>
+  id ? `${SITE}/api/unsubscribe?id=${encodeURIComponent(id)}` : "mailto:derrest@cityactivations.com?subject=Unsubscribe";
 
 // Past hosts and clients shown in the trust banner (text only: no logos or seals used without permission)
 const TRUSTED = [
@@ -53,7 +54,7 @@ function cityOf(c: OutreachContact) {
   return city || "your city";
 }
 
-function shell(preheader: string, inner: string) {
+function shell(preheader: string, inner: string, prospectId?: string | null) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>The Urban Slide</title>
 <style>
@@ -71,7 +72,7 @@ ${inner}
 <tr><td class="px" style="padding:18px 32px;text-align:center;font-size:11px;line-height:17px;color:${MUTED};">
 ${esc(ADDRESS)}<br>
 You're receiving this because you lead events or community programs for your city.
-<a href="${UNSUB}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a>
+<a href="${unsubUrl(prospectId)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a>
 </td></tr></table>
 </td></tr></table></body></html>`;
 }
@@ -202,9 +203,9 @@ Co-Founder, The Urban Slide & FlowState Experiences
 ${PHONE} · cityactivations.com · ${FB}
 
 ${ADDRESS}
-Unsubscribe: reply with "unsubscribe".`;
+Unsubscribe: ${unsubUrl(c.id)}`;
 
-  return { subject, preheader, html: shell(preheader, inner), text };
+  return { subject, preheader, html: shell(preheader, inner, c.id), text };
 }
 
 // ---------------------------------------------------------------------------
@@ -245,7 +246,7 @@ Derrest Williams Jr.
 ${PHONE} · cityactivations.com
 
 ${ADDRESS}
-Unsubscribe: reply with "unsubscribe".`;
+Unsubscribe: ${unsubUrl(c.id)}`;
 
-  return { subject, preheader, html: shell(preheader, inner), text };
+  return { subject, preheader, html: shell(preheader, inner, c.id), text };
 }
