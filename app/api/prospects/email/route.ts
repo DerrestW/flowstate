@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
-import { urbanSlidePitch, urbanSlideFollowUp } from "@/lib/email/urbanSlide";
-import { sendOutreach, tagValue } from "@/lib/email/sendOutreach";
+import { urbanSlidePitch, urbanSlideFollowUp, urbanSlideSummer } from "@/lib/email/urbanSlide";
+import { DO_NOT_EMAIL, sendOutreach, tagValue, type OutreachTemplate } from "@/lib/email/sendOutreach";
 
 const sb = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -16,11 +16,12 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "derrest@cityactivations.com";
 const FROM_NAME = "Derrest Williams | FlowState Experiences";
 
-type Template = "urban_slide" | "destination_marketing" | "media_buying" | "full_funnel" | "follow_up";
+type Template = "urban_slide" | "destination_marketing" | "media_buying" | "full_funnel" | "follow_up" | "summer_2027";
 
 function getEmailTemplate(template: Template, contact: any): { subject: string; html: string; text?: string } {
   if (template === "urban_slide" || !template) return urbanSlidePitch(contact);
   if (template === "follow_up") return urbanSlideFollowUp(contact);
+  if (template === "summer_2027") return urbanSlideSummer(contact);
 
   const firstName = contact.name?.split(" ")[0] || "there";
   const city = contact.city || "your city";
@@ -37,7 +38,7 @@ function getEmailTemplate(template: Template, contact: any): { subject: string; 
       </p>
     </div>`;
 
-  const templates: Record<Template, { subject: string; html: string }> = {
+  const templates: Record<Exclude<Template, "summer_2027">, { subject: string; html: string }> = {
 
     urban_slide: {
       subject: `Bringing a Street Water Slide to ${city} — FlowState Experiences`,
@@ -388,8 +389,8 @@ export async function POST(req: NextRequest) {
   }
 
   // Urban Slide pitch / follow-up go through the shared sender (pacing, skip rules, tracking)
-  if (!(custom_subject && custom_body) && (template === "urban_slide" || template === "follow_up" || !template)) {
-    return NextResponse.json(await sendOutreach(sb, prospects, (template || "urban_slide") as "urban_slide" | "follow_up"));
+  if (!(custom_subject && custom_body) && (["urban_slide", "follow_up", "summer_2027"].includes(template) || !template)) {
+    return NextResponse.json(await sendOutreach(sb, prospects, (template || "urban_slide") as OutreachTemplate));
   }
 
   const results = { sent: 0, failed: 0, skipped: 0, errors: [] as string[] };
@@ -397,7 +398,7 @@ export async function POST(req: NextRequest) {
   for (const prospect of prospects) {
     // Never re-send the first pitch, and never email anyone who unsubscribed or bounced
     const status = String(prospect.email_status || "");
-    if (["unsubscribed", "bounced", "replied", "not_interested"].includes(status) ||
+    if (DO_NOT_EMAIL.includes(status) ||
         ((template === "urban_slide" || !template) && status !== "uncontacted" && status !== "")) {
       results.skipped++;
       continue;

@@ -9,6 +9,7 @@ import { getJwtSecret } from "@/lib/jwtSecret";
 //  /api/admin/login|logout   → open
 //  /api/cron/*               → Vercel cron only (Authorization: Bearer CRON_SECRET)
 //  POST /api/inquiries       → open (public contact form)
+//  /api/unsubscribe          → open (links in outreach emails)
 //  GET  on public content    → open (the public site reads these)
 //  everything else in /api   → admin login required
 // ---------------------------------------------------------------------------
@@ -73,6 +74,9 @@ export async function middleware(request: NextRequest) {
     if (pathname === "/api/inquiries" && method === "POST") {
       return NextResponse.next();
     }
+
+    // One-click unsubscribe from outreach emails: recipients are never logged in
+    if (pathname === "/api/unsubscribe") return NextResponse.next();
 
     if ((method === "GET" || method === "HEAD") && PUBLIC_GET_APIS.some(b => matches(pathname, b))) {
       return NextResponse.next();

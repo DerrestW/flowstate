@@ -250,3 +250,37 @@ Unsubscribe: ${unsubUrl(c.id)}`;
 
   return { subject, preheader, html: shell(preheader, inner, c.id), text };
 }
+
+// ---------------------------------------------------------------------------
+// Summer 2027 campaign — "get ahead of your summer plans"
+// ---------------------------------------------------------------------------
+export function urbanSlideSummer(c: OutreachContact) {
+  const first = firstNameOf(c);
+  const city = cityOf(c);
+  const subject = `Get ahead of ${city}'s summer plans`;
+  const preheader = `One idea for the summer 2027 calendar: The Urban Slide.`;
+  const hi = `Hi${first ? ` ${first}` : ""},`;
+  const paras = [
+    `If ${city} is starting to map out summer 2027, here's one idea for the calendar: The Urban Slide, a giant waterslide that turns one of your streets into a weekend event.`,
+    `In Fredericksburg, VA, it sold out with 1,800 sliders, and 8 local sponsors put in $40,000 to help cover the cost.`,
+    `Starting now gives your team time to choose a street, line up sponsors, and get your pick of summer weekends.`,
+    `Do you have a street or park in mind? Reply with the location and I'll put together a quick revenue estimate for ${city}.`,
+  ];
+
+  const inner = `
+<tr><td class="px" style="padding:28px 32px 10px;font-size:16px;line-height:25px;color:${BODY};">
+${[hi, ...paras].map(t => `<p style="margin:0 0 14px;">${esc(t)}</p>`).join("\n")}
+</td></tr>
+${signature()}`;
+
+  const text = `${[hi, ...paras].join("\n\n")}
+
+Derrest Williams Jr.
+Co-Founder, The Urban Slide & FlowState Experiences
+${PHONE} · cityactivations.com
+
+${ADDRESS}
+Unsubscribe: ${unsubUrl(c.id)}`;
+
+  return { subject, preheader, html: shell(preheader, inner, c.id), text };
+}

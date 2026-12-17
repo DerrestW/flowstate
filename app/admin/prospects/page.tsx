@@ -19,18 +19,11 @@ const EMAIL_STATUSES: Record<string, { bg:string; text:string; label:string }> =
   closed:      { bg:"#F3E5F5", text:"#4A148C", label:"Closed" },
   unsubscribed:{ bg:"#FFEBEE", text:"#B71C1C", label:"Unsubscribed" },
   bounced:     { bg:"#FBE9E7", text:"#BF360C", label:"Bounced" },
+  left_job:    { bg:"#ECEFF1", text:"#455A64", label:"No longer there" },
 };
 
-// Must match FOLLOWUP_BUSINESS_DAYS used by /api/cron/outreach (default 4)
-const FOLLOWUP_BUSINESS_DAYS = Number(process.env.NEXT_PUBLIC_FOLLOWUP_BUSINESS_DAYS || 4);
-function addBusinessDays(from: Date, n: number) {
-  const d = new Date(from);
-  let added = 0;
-  while (added < n) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) added++; }
-  return d;
-}
-
 const TEMPLATES = [
+  { id:"summer_2027",          label:"☀️ Summer 2027",            color:ORANGE, desc:"Get ahead of summer plans — the daily automatic email" },
   { id:"urban_slide",          label:"🏄 Urban Slide Pitch",       color:BLUE,   desc:"Lead with the flagship event activation" },
   { id:"destination_marketing",label:"📱 Destination Marketing",   color:PURPLE, desc:"Lead with audience building & TDIAC proof" },
   { id:"media_buying",         label:"🎯 Media Buying",            color:ORANGE, desc:"Lead with $1M+ paid media experience" },
@@ -452,12 +445,10 @@ export default function ProspectsPage() {
                     {p.last_emailed_at && (() => {
                       const sent = new Date(p.last_emailed_at);
                       const fmt = (d: Date) => d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
-                      const which = p.last_template === "follow_up" ? "Follow-up" : p.last_template === "urban_slide" ? "Pitch" : "Email";
-                      const showDue = p.last_template === "urban_slide" && p.email_status === "emailed";
+                      const which = p.last_template === "summer_2027" ? "Summer 2027" : p.last_template === "follow_up" ? "Follow-up" : p.last_template === "urban_slide" ? "Pitch" : "Email";
                       return (
                         <div style={{ fontSize:10, lineHeight:1.35, color:"rgba(6,7,8,0.5)" }} title={sent.toLocaleString()}>
                           {which} sent {fmt(sent)}
-                          {showDue && <div style={{ color:"#C2410C" }}>Follow-up ≈ {fmt(addBusinessDays(sent, FOLLOWUP_BUSINESS_DAYS))}</div>}
                         </div>
                       );
                     })()}

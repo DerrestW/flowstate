@@ -1,13 +1,13 @@
 // Shared outreach sender used by the admin "Send" button and the daily cron.
 import { Resend } from "resend";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { urbanSlidePitch, urbanSlideFollowUp } from "@/lib/email/urbanSlide";
+import { urbanSlidePitch, urbanSlideFollowUp, urbanSlideSummer } from "@/lib/email/urbanSlide";
 
 export const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "derrest@cityactivations.com";
 export const FROM_NAME = "Derrest Williams | FlowState Experiences";
 
 // Statuses that must never receive another email
-export const DO_NOT_EMAIL = ["unsubscribed", "bounced", "replied", "not_interested", "meeting", "closed"];
+export const DO_NOT_EMAIL = ["unsubscribed", "bounced", "replied", "not_interested", "meeting", "closed", "complained", "left_job"];
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
@@ -16,25 +16,11 @@ export function tagValue(v: unknown) {
   return String(v ?? "").normalize("NFKD").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 256) || "none";
 }
 
-export type OutreachTemplate = "urban_slide" | "follow_up";
+export type OutreachTemplate = "urban_slide" | "follow_up" | "summer_2027";
 
 export function renderOutreach(template: OutreachTemplate, prospect: any) {
+  if (template === "summer_2027") return urbanSlideSummer(prospect);
   return template === "follow_up" ? urbanSlideFollowUp(prospect) : urbanSlidePitch(prospect);
-}
-
-/** Business days (Mon–Fri) elapsed between two dates. */
-export function businessDaysBetween(from: Date, to: Date) {
-  let days = 0;
-  const d = new Date(from);
-  d.setUTCHours(12, 0, 0, 0);
-  const end = new Date(to);
-  end.setUTCHours(12, 0, 0, 0);
-  while (d < end) {
-    d.setUTCDate(d.getUTCDate() + 1);
-    const dow = d.getUTCDay();
-    if (dow !== 0 && dow !== 6) days++;
-  }
-  return days;
 }
 
 /**
@@ -57,7 +43,8 @@ export async function sendOutreach(
     if (
       !prospect.email || DO_NOT_EMAIL.includes(status) ||
       (template === "urban_slide" && alreadyPitched) ||
-      (template === "follow_up" && (!alreadyPitched || alreadyFollowedUp))
+      (template === "follow_up" && (!alreadyPitched || alreadyFollowedUp)) ||
+      (template === "summer_2027" && prospect.last_template === "summer_2027")
     ) {
       results.skipped++;
       continue;
@@ -93,7 +80,7 @@ export async function sendOutreach(
         email_status: "emailed",
         last_emailed_at: new Date().toISOString(),
         last_template: template,
-        ...(template === "urban_slide" ? { open_count: 0, opened_at: null, clicked_at: null } : {}),
+        ...(template !== "follow_up" ? { open_count: 0, opened_at: null, clicked_at: null } : {}),
       }).eq("id", prospect.id);
     } catch (e: any) {
       results.failed++;
