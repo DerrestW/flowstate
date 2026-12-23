@@ -2,7 +2,7 @@ import CategoryPage from "@/components/CategoryPage";
 export default function EventsPage() {
   return <CategoryPage
     headline="Events we produce"
-    subline="We plan, permit and staff races, festivals and street slides."
+    subline="We plan and staff races, festivals, street slides and community fundraisers."
     heroImg="/field/race-start.jpg"
     heroAlt="Runners leaving the start line at The Graffiti Run"
     formTitle="BRING AN EVENT TO YOUR CITY"
@@ -14,7 +14,7 @@ export default function EventsPage() {
       { title:"Triathlons", href:"/events/triathlons", cat:"EVENT", img:"/img-triathlon.png", color:"#1D6FE0", tagline:"Swim, bike, run — fully managed", desc:"Full triathlon productions including transition zones, water safety, and timing.", includes:["Water safety","Transition zones","Bike course","Timing"] },
       { title:"Conventions", href:"/events/conventions", cat:"EVENT", img:"/img-convention.png", color:"#1D6FE0", tagline:"Where ideas meet scale", desc:"Full convention production — floor management, vendor coordination, and logistics.", includes:["Floor planning","Vendor mgmt","A/V","Registration"] },
       { title:"Trade Shows", href:"/events/trade-shows", cat:"EVENT", img:"/img-trade-show.png", color:"#6D28D9", tagline:"Your brand on the floor", desc:"Trade show operations, booth coordination, and attendee experience.", includes:["Booth setup","Traffic flow","Staffing","Logistics"] },
-      { title:"Fundraisers", href:"/events/fundraisers", cat:"EVENT", img:"/img-fundraiser.png", color:"#C2410C", tagline:"Raise more. Give more.", desc:"Custom fundraising activations that break attendance and donation records.", includes:["Sponsorship decks","Ticketing","Marketing","Day-of ops"] },
+      { title:"Fundraising event management", href:"/events/fundraisers", cat:"EVENT", img:"/email/slide-arches.jpg", color:"#C2410C", tagline:"A street slide, charity run or community festival for your cause.", desc:"We help nonprofits plan costs, coordinate sponsors and manage the event.", includes:["Budget","Sponsors","Tickets","Volunteers"] },
     ]}
   />;
 }

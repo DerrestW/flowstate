@@ -42,7 +42,7 @@ const DEFAULTS: Record<string,{title:string,desc:string}> = {
   "/events/triathlons": { title:"Triathlon Event Production | FlowState", desc:"Full triathlon productions including water safety, transition zones, and certified timing." },
   "/events/conventions": { title:"Convention Production & Management | FlowState", desc:"Full convention floor management, vendor coordination, registration, and operations." },
   "/events/trade-shows": { title:"Trade Show Operations | FlowState", desc:"Trade show booth coordination, traffic flow, staffing, and full logistics." },
-  "/events/fundraisers": { title:"Fundraising Event Production | FlowState", desc:"Custom fundraising activations that break attendance and donation records." },
+  "/events/fundraisers": { title:"Fundraising Event Management | City Activations", desc:"Plan a charity run, street slide or community fundraiser. We help nonprofits manage sponsor benefits, registration, volunteers and event day." },
   "/seasonal/light-shows": { title:"Light Show Productions | FlowState", desc:"Spectacular waterfront light show installations for the holiday season." },
   "/seasonal/crawfish-festival": { title:"Crawfish Festival Production | FlowState", desc:"Complete crawfish festival productions — tents, vendors, music, and operations." },
   "/seasonal/movies-on-the-lake": { title:"Movies on the Lake | Floating Cinema | FlowState", desc:"Floating and lakeside cinema experiences for waterfronts and venues." },

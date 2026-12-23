@@ -17,7 +17,7 @@ const SLUG_MAP: Record<string, { url: string; label: string; img: string }> = {
   "triathlons":        { url:"/events/triathlons",                 label:"Triathlons",           img:"/img-triathlon.png" },
   "conventions":       { url:"/events/conventions",                label:"Conventions",          img:"/img-convention.png" },
   "trade-shows":       { url:"/events/trade-shows",                label:"Trade Shows",          img:"/img-trade-show.png" },
-  "fundraisers":       { url:"/events/fundraisers",                label:"Fundraisers",          img:"/img-fundraiser.png" },
+  "fundraisers":       { url:"/events/fundraisers",                label:"Fundraisers",          img:"/email/slide-aerial.jpg" },
   "light-shows":       { url:"/seasonal/light-shows",              label:"Light Shows",          img:"/img-light-show.png" },
   "crawfish-festival": { url:"/seasonal/crawfish-festival",        label:"Crawfish Festivals",   img:"/img-color-run-1.png" },
   "movies-on-the-lake":{ url:"/seasonal/movies-on-the-lake",      label:"Movies on the Lake",   img:"/img-sup-rentals.png" },

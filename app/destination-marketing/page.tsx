@@ -43,7 +43,7 @@ export default function DestinationMarketing() {
               <h3>A wristband for the rest of the day</h3>
             </div>
             <div className={styles.copy}>
-              <p>United Way of Central Virginia brought The Urban Slide to Church Street for Hill City Slide. We worked with event coordinator Tabitha Abbott on a branded promo video and delivered a second cut her team could update with its own text.</p>
+              <p>United Way of Central Virginia brought The Urban Slide to Church Street for its <Link href="/events/fundraisers#lynchburg">Hill City Slide fundraiser</Link>. We worked with event coordinator Tabitha Abbott on a branded promo video and delivered a second cut her team could update with its own text.</p>
               <p>We also helped refine the ticket-holder email. Alongside riding tips, guests found a reason to stay downtown. Their wristbands unlocked $5 admission at Super Rad Arcade and 10% off at Marigold Cafe.</p>
               <p className={styles.fact}><strong>More than 2,000 people came downtown</strong> in 2024, according to the <a href="https://downtownlynchburg.com/files/2024-annual-report.pdf#page=5" aria-label="Downtown Lynchburg Association, 2024 annual report, page 5 (PDF)">Downtown Lynchburg Association</a>, the promotion partner. The slide <a href="https://www.liberty.edu/champion/2025/08/30/hill-city-slide-brings-central-virginia-families-together-for-summer-fun/">returned in 2025</a>.</p>
               <RecapLinks city="lynchburg" />

@@ -21,7 +21,7 @@ const SERVE = [
   { t: "City governments", d: "Signature events that bring residents and visitors downtown, with permitting and safety handled.", icon: "M12 28V17l8-5 8 5v11M17 28v-6h6v6" },
   { t: "Parks & recreation", d: "Lake and park programs, rentals and concessions that earn revenue and stay safe.", icon: "M20 11l-6 9h4l-5 7h14l-5-7h4z M20 27v3" },
   { t: "DMOs & tourism bureaus", d: "Local events and campaigns that give visitors a reason to plan a weekend trip.", icon: "M14 18a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M20 24v6M15 30h10" },
-  { t: "Downtown districts", d: "Street activations that drive foot traffic to local businesses on the days it matters.", icon: "M11 29h18M13 29V16h5v13M22 29V12h5v17" },
+  { t: "Downtowns & nonprofits", d: "Fundraisers that bring neighbors together and give local businesses a way to support the cause.", icon: "M11 29h18M13 29V16h5v13M22 29V12h5v17" },
 ];
 
 const OUTCOMES = [
@@ -129,14 +129,12 @@ export default function Home() {
         @media (max-width:490px){.hosts li strong{font-size:16px!important}}
         @media (max-width:365px){.hosts{grid-template-columns:minmax(0,1fr)}}
         .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-        .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
         .gp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
         .gd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
         .faq summary{list-style:none;cursor:pointer}.faq summary::-webkit-details-marker{display:none}
         .faq details[open] .pl{transform:rotate(45deg)}
         @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (max-width:760px){.gd{grid-template-columns:minmax(0,1fr);gap:32px}}
-        @media (max-width:760px){.g3{grid-template-columns:minmax(0,1fr)}}
         @media (max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}.gp{grid-template-columns:repeat(2,minmax(0,1fr))}}
       `}</style>
       <SiteNav />
@@ -174,7 +172,7 @@ export default function Home() {
       <section id="serve" style={{ background: SOFT, marginTop: "clamp(40px,5vw,64px)" }}>
         <div style={WRAP}>
           <div style={EYEBROW}>Who we serve</div>
-          <h2 style={{ ...H2, maxWidth: 760 }}>One partner for the people responsible for public space.</h2>
+          <h2 style={{ ...H2, maxWidth: 760 }}>For cities and community organizations.</h2>
           <div className="g4" style={{ marginTop: 36 }}>
             {SERVE.map(s => (
               <div key={s.t} style={CARD}>
@@ -213,16 +211,17 @@ export default function Home() {
             </div>
           </Link>
         </div>
-        <div className="g3" style={{ marginTop: 20 }}>
+        <div className="g4" style={{ marginTop: 20 }}>
           {[
             { href: "/consulting", tag: "New", tagColor: "#C2410C", t: "Consulting & feasibility", d: "Compare sites, estimate costs and see what it takes to operate a program.", cta: "Explore consulting →" },
+            { href: "/events/fundraisers", tag: "For nonprofits", tagColor: SUB, t: "Fundraising event management", d: "Set a ticket goal, coordinate sponsors and volunteers, and run the event with our crew.", cta: "Plan a fundraiser →" },
             { href: "https://townfetti.com", tag: "Our platform", tagColor: SUB, t: "Ticketing by Townfetti", d: "Timed entry, capacity limits and sponsor codes, with sales data you can share with council.", cta: "Visit Townfetti →" },
             { href: "/destination-marketing", tag: "For DMOs", tagColor: SUB, t: "DMO & destination marketing", d: "Plan a campaign with local partners, paid media and creators. See examples from three cities.", cta: "See DMO services →" },
           ].map(c => (
-            <Link key={c.t} href={c.href} style={{ color: INK, border: `1px solid ${LINE}`, borderRadius: 18, padding: 24 }}>
+            <Link key={c.t} href={c.href} style={{ display: "flex", flexDirection: "column", color: INK, border: `1px solid ${LINE}`, borderRadius: 18, padding: 24 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: c.tagColor }}>{c.tag}</div>
               <h3 style={{ margin: "6px 0 0", fontSize: 20, fontWeight: 700 }}>{c.t}</h3>
-              <p style={{ margin: "6px 0 0", color: BODY, fontSize: 15 }}>{c.d}</p>
+              <p style={{ flex: 1, margin: "6px 0 0", color: BODY, fontSize: 15 }}>{c.d}</p>
               <div style={{ marginTop: 14, fontWeight: 700, color: ACCENT, fontSize: 15 }}>{c.cta}</div>
             </Link>
           ))}
@@ -237,7 +236,7 @@ export default function Home() {
             <div>
               <div style={EYEBROW}>For DMOs &amp; tourism bureaus</div>
               <h2 style={H2}>Give visitors a reason to stay.</h2>
-              <p style={{ margin: "16px 0 0", color: BODY, fontSize: 17 }}>In Lynchburg, a slide wristband doubled as a pass to downtown deals. In Austin, we used ThingsToDoInAustin.com, Instagram and email to help visitors plan a holiday cruise.</p>
+              <p style={{ margin: "16px 0 0", color: BODY, fontSize: 17 }}>In Lynchburg, a wristband from United Way’s Hill City Slide fundraiser doubled as a pass to downtown deals. In Austin, we used ThingsToDoInAustin.com, Instagram and email to help visitors plan a holiday cruise.</p>
               <p style={{ margin: "14px 0 0", color: BODY }}>We help tourism teams choose a theme, bring local businesses on board and track what visitors do next.</p>
               <Link href="/destination-marketing" style={{ display: "inline-block", marginTop: 24, background: INK, color: "#fff", padding: "14px 22px", borderRadius: 999, fontWeight: 700 }}>See three local campaigns <span aria-hidden="true">→</span></Link>
             </div>

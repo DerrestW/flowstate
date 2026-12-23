@@ -62,6 +62,7 @@ const NAV_ITEMS = [
   ]},
   { label:"Services", href:"/services", children:[
     { label:"Destination marketing", href:"/destination-marketing" },
+    { label:"Fundraising events", href:"/events/fundraisers" },
     { label:"Ticketing (Townfetti)", href:"https://townfetti.com" },
     { label:"Event Operations", href:"/services#event-operations" },
     { label:"Campaign services", href:"/services#destination-marketing" },
@@ -158,7 +159,7 @@ export function SiteNav() {
 
 export function SiteFooter() {
   const cols: { title: string; links: [string,string][] }[] = [
-    { title:"Services", links:[["Event production","/events"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["Destination marketing","/destination-marketing"],["Ticketing (Townfetti)","https://townfetti.com"]] },
+    { title:"Services", links:[["Event production","/events"],["Fundraising events","/events/fundraisers"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["Destination marketing","/destination-marketing"],["Ticketing (Townfetti)","https://townfetti.com"]] },
     { title:"Company", links:[["Our story","/#story"],["Our team","/#team"],["Case studies","/#work"],["For procurement","/#capabilities"],["Live now","/live"],["Contact","/#contact"]] },
   ];
   return (
@@ -253,6 +254,7 @@ function DatePicker({ value, onChange, inputStyle }: { value: string; onChange: 
 }
 
 export function EventInquiryForm({ defaultExperience, showInterests=false }: { defaultExperience?: string; showInterests?: boolean }) {
+  const isFundraiser = defaultExperience === "Fundraiser";
   const [form, setForm] = useState({ name:"",email:"",phone:"",organization:"",city:"",state:"",event_date:"",budget_range:"",message:"",experience_interest: defaultExperience?[defaultExperience]:[] as string[], website:"" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -290,11 +292,11 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"1rem" }}>
         <div><label htmlFor="inq-name" style={LS}>Name{req}</label><input id="inq-name" required maxLength={100} autoComplete="name" style={IS} value={form.name} onChange={set("name")} placeholder="Alex Johnson"/></div>
-        <div><label htmlFor="inq-email" style={LS}>Work email{req}</label><input id="inq-email" required type="email" maxLength={200} autoComplete="email" inputMode="email" style={IS} value={form.email} onChange={set("email")} placeholder="alex@city.gov"/></div>
+        <div><label htmlFor="inq-email" style={LS}>Work email{req}</label><input id="inq-email" required type="email" maxLength={200} autoComplete="email" inputMode="email" style={IS} value={form.email} onChange={set("email")} placeholder={isFundraiser ? "alex@nonprofit.org" : "alex@city.gov"}/></div>
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"1rem" }}>
         <div><label htmlFor="inq-phone" style={LS}>Phone</label><input id="inq-phone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" style={IS} value={form.phone} onChange={set("phone")} placeholder="(555) 000-0000"/></div>
-        <div><label htmlFor="inq-org" style={LS}>Organization</label><input id="inq-org" maxLength={200} autoComplete="organization" style={IS} value={form.organization} onChange={set("organization")} placeholder="City of Fredericksburg"/></div>
+        <div><label htmlFor="inq-org" style={LS}>Organization</label><input id="inq-org" maxLength={200} autoComplete="organization" style={IS} value={form.organization} onChange={set("organization")} placeholder={isFundraiser ? "Your organization" : "City of Fredericksburg"}/></div>
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:"1rem" }}>
         <div><label htmlFor="inq-city" style={LS}>City{req}</label><input id="inq-city" required maxLength={100} autoComplete="address-level2" style={IS} value={form.city} onChange={set("city")} placeholder="Houston"/></div>
@@ -325,8 +327,8 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
           </div>
         </fieldset>
       )}
-      <div><label htmlFor="inq-msg" style={LS}>Tell us about your vision</label>
-        <textarea id="inq-msg" maxLength={2000} style={{...IS,minHeight:110,resize:"vertical"}} value={form.message} onChange={set("message")} placeholder="Where would it happen, when, and what are you imagining?"/>
+      <div><label htmlFor="inq-msg" style={LS}>{isFundraiser ? "What are you raising money for?" : "Tell us about your vision"}</label>
+        <textarea id="inq-msg" maxLength={2000} style={{...IS,minHeight:110,resize:"vertical"}} value={form.message} onChange={set("message")} placeholder={isFundraiser ? "Tell us about your cause, net fundraising goal, expected turnout and where you need help." : "Where would it happen, when, and what are you imagining?"}/>
       </div>
       {error && <p role="alert" style={{ margin:0, padding:"10px 14px", borderRadius:10, background:"#FDEBDF", border:"1px solid #F5C3A5", color:INK, fontSize:14 }}>{error} You can also email <a href="mailto:derrest@cityactivations.com" style={{ color:SAND, textDecoration:"underline" }}>derrest@cityactivations.com</a>.</p>}
       <button type="submit" disabled={loading} aria-busy={loading} style={{ fontSize:16, fontWeight:700, padding:"15px", borderRadius:999, border:"none", cursor:loading?"wait":"pointer", background:loading?"#5B6878":INK, color:"#fff", fontFamily:FONT }}>

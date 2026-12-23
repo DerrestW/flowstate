@@ -87,7 +87,8 @@ export default function ServicesPage() {
           <div style={{ marginBottom:"3rem" }}>
             <div style={{ fontSize:14, fontWeight:700, color:BLUE, marginBottom:"0.75rem" }}>Category 01</div>
             <h2 style={{ ...DC, fontSize:"clamp(32px,5vw,56px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"0.75rem" }}>Event operations</h2>
-            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:580 }}>The infrastructure that makes every event run flawlessly — from the permit application to the final headcount report.</p>
+            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:640 }}>Choose the parts you need help with, from street closures to staffing. For nonprofit events, we can also manage sponsor benefits, volunteer shifts and ticket sales.</p>
+            <Link href="/events/fundraisers" style={{ display:"inline-flex", alignItems:"center", minHeight:44, marginTop:6, color:"#1558a9", fontWeight:700 }}>Explore fundraising event management →</Link>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"1.25rem" }} className="three-col">
             {EVENT_SERVICES.map(s => <ServiceCard key={s.title} s={s}/>)}
