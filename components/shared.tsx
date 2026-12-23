@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -17,21 +18,21 @@ export const BORDER = "#E3E8EE";     // hairlines
 export const FONT = "'Manrope',sans-serif";
 export const DC: React.CSSProperties = { fontFamily:FONT, fontWeight:800 };
 
-export function LogoMark({ size=30 }: { size?: number }) {
+export function LogoMark({ size=40 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
-      <rect width="30" height="30" rx="8" fill="#0F1B2D"/>
-      <path d="M7 18c3-4 5-4 8 0s5 4 8 0" stroke="#FF6B2B" strokeWidth="2.4" fill="none" strokeLinecap="round"/>
-      <circle cx="15" cy="10" r="2.4" fill="#fff"/>
-    </svg>
+    <Image src="/brand/city-activations-mark.svg" alt="City Activations"
+      width={size} height={size} unoptimized style={{ display:"block" }}/>
   );
 }
 
-export function NavLogo({ dark=false }: { dark?: boolean }) {
+export function NavLogo({ dark=false, priority=false }: { dark?: boolean; priority?: boolean }) {
   return (
-    <Link href="/" style={{ display:"flex", alignItems:"center", gap:10, color: dark ? "#fff" : INK, fontFamily:FONT, fontWeight:800, fontSize:20, letterSpacing:"-0.3px" }}>
-      <LogoMark size={30}/>
-      City Activations
+    <Link href="/" aria-label="City Activations home" style={{ display:"flex", alignItems:"center", width:"min(216px, 62vw)", minWidth:0, minHeight:44 }}>
+      <Image
+        src={dark ? "/brand/city-activations-reverse.svg" : "/brand/city-activations.svg"}
+        alt="City Activations" width={216} height={36} priority={priority} unoptimized
+        style={{ display:"block", width:"100%", minWidth:0, height:"auto" }}
+      />
     </Link>
   );
 }
@@ -89,12 +90,12 @@ export function SiteNav() {
         .drop-item:hover{background:#F4F6F8!important;color:#0F1B2D!important}
         .mob-link:hover{color:#1D6FE0!important}
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
-        @media(max-width:1060px){.nav-desktop{display:none!important}.nav-hamburger{display:flex!important}}
-        @media(min-width:1061px){.nav-hamburger{display:none!important}}
+        @media(max-width:1099px){.nav-desktop{display:none!important}.nav-hamburger{display:flex!important}}
+        @media(min-width:1100px){.nav-hamburger{display:none!important}}
       `}</style>
 
       <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:1000, height:64, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 clamp(16px,3vw,32px)", background:"rgba(255,255,255,0.96)", backdropFilter:"blur(12px)", borderBottom: scrolled||mobileOpen ? `1px solid ${BORDER}` : "1px solid transparent", fontFamily:FONT, transition:"border-color 0.3s ease" }}>
-        <NavLogo/>
+        <NavLogo priority/>
 
         {/* Desktop nav */}
         <div className="nav-desktop" style={{ display:"flex", gap:"0.25rem", alignItems:"center" }}>

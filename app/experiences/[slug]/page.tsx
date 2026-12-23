@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { NavLogo } from "@/components/shared";
 import { useState, useEffect } from "react";
 import { supabase, Experience } from "@/lib/supabase";
 import { useParams } from "next/navigation";
@@ -36,7 +37,7 @@ export default function ExperiencePage() {
   if (!exp) return (
     <div style={{ minHeight: "100vh", background: "#060708", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1rem" }}>
       <div style={{ ...D, fontSize: 48, color: "#F9F7F3", letterSpacing: 2 }}>404</div>
-      <Link href="/" style={{ color: "#4ECBA0" }}>← Back to FlowState</Link>
+      <Link href="/" style={{ color: "#4ECBA0" }}>← Back to City Activations</Link>
     </div>
   );
 
@@ -47,9 +48,9 @@ export default function ExperiencePage() {
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap'); *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}`}</style>
 
       {/* Nav */}
-      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 2.5rem", height: 68, background: "rgba(6,7,8,0.96)", backdropFilter: "blur(12px)", borderBottom: "0.5px solid rgba(255,255,255,0.07)" }}>
-        <Link href="/" style={{ ...D, fontSize: 22, letterSpacing: 2 }}>FLOW<span style={{ color: "#4ECBA0" }}>STATE</span></Link>
-        <Link href="/#contact" style={{ fontSize: 12, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", padding: "9px 22px", borderRadius: 100, background: "#4ECBA0", color: "#060708" }}>Get a Quote</Link>
+      <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, padding: "0 clamp(14px, 4vw, 40px)", height: 68, background: "rgba(6,7,8,0.96)", backdropFilter: "blur(12px)", borderBottom: "0.5px solid rgba(255,255,255,0.07)" }}>
+        <NavLogo dark priority/>
+        <Link href="/#contact" style={{ flexShrink: 0, fontSize: 12, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", padding: "9px clamp(12px, 3vw, 22px)", borderRadius: 100, background: "#4ECBA0", color: "#060708" }}>Get a Quote</Link>
       </nav>
 
       {/* Hero */}
@@ -126,8 +127,8 @@ export default function ExperiencePage() {
       )}
 
       {/* Footer */}
-      <footer style={{ padding: "2.5rem", borderTop: "0.5px solid rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Link href="/" style={{ ...D, fontSize: 18, letterSpacing: 2 }}>FLOW<span style={{ color: "#4ECBA0" }}>STATE</span></Link>
+      <footer style={{ padding: "2.5rem", borderTop: "0.5px solid rgba(255,255,255,0.06)", display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "space-between", alignItems: "center" }}>
+        <NavLogo dark/>
         <div style={{ fontSize: 12, color: "rgba(249,247,243,0.25)" }}>© 2025 FlowState Experiences LLC</div>
       </footer>
     </div>

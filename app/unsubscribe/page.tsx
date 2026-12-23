@@ -1,6 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { LogoMark } from "@/components/shared";
 
 function UnsubscribeContent() {
   const params = useSearchParams();
@@ -24,18 +25,8 @@ function UnsubscribeContent() {
         textAlign: "center",
         color: "#0F1B2D",
       }}>
-        {/* Logo mark */}
-        <div style={{ marginBottom: "2rem", opacity: 0.6 }}>
-          <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
-            <rect width="100" height="100" rx="20" fill="url(#g)"/>
-            <text x="50" y="68" textAnchor="middle" fill="white" fontSize="52" fontWeight="900" fontStyle="italic" fontFamily="Barlow Condensed, sans-serif">F</text>
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#1D6FE0"/>
-                <stop offset="1" stopColor="#C2410C"/>
-              </linearGradient>
-            </defs>
-          </svg>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: "2rem" }}>
+          <LogoMark size={56}/>
         </div>
 
         {isError ? (
