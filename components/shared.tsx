@@ -157,7 +157,7 @@ export function SiteNav() {
 export function SiteFooter() {
   const cols: { title: string; links: [string,string][] }[] = [
     { title:"Services", links:[["Event production","/events"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["DMO marketing","/#dmo"],["Ticketing (Townfetti)","https://townfetti.com"]] },
-    { title:"Company", links:[["Our story","/#story"],["Case studies","/#work"],["For procurement","/#capabilities"],["Live now","/live"],["Contact","/#contact"]] },
+    { title:"Company", links:[["Our story","/#story"],["Our team","/#team"],["Case studies","/#work"],["For procurement","/#capabilities"],["Live now","/live"],["Contact","/#contact"]] },
   ];
   return (
     <footer style={{ background:"#fff", borderTop:`1px solid ${BORDER}`, fontFamily:FONT }}>
@@ -292,7 +292,7 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"1rem" }}>
         <div><label htmlFor="inq-phone" style={LS}>Phone</label><input id="inq-phone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" style={IS} value={form.phone} onChange={set("phone")} placeholder="(555) 000-0000"/></div>
-        <div><label htmlFor="inq-org" style={LS}>Organization</label><input id="inq-org" maxLength={200} autoComplete="organization" style={IS} value={form.organization} onChange={set("organization")} placeholder="City of Hampton"/></div>
+        <div><label htmlFor="inq-org" style={LS}>Organization</label><input id="inq-org" maxLength={200} autoComplete="organization" style={IS} value={form.organization} onChange={set("organization")} placeholder="City of Fredericksburg"/></div>
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:"1rem" }}>
         <div><label htmlFor="inq-city" style={LS}>City{req}</label><input id="inq-city" required maxLength={100} autoComplete="address-level2" style={IS} value={form.city} onChange={set("city")} placeholder="Houston"/></div>
@@ -333,10 +333,4 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
       <p style={{ margin:0, fontSize:12, color:DIM, textAlign:"center" }}>We reply within 48 hours. No spam, ever.</p>
     </form>
   );
-}
-
-// Visible placeholder for content that still needs real information.
-export function Needs({ children, block=false }: { children: React.ReactNode; block?: boolean }) {
-  const st: React.CSSProperties = { display: block ? "block" : "inline-block", padding: block ? "10px 14px" : "2px 8px", borderRadius: 8, border: "1px dashed #D4A017", background: "#FFF8E1", color: "#7A5A00", fontSize: block ? 15 : "0.9em", fontWeight: 600, lineHeight: 1.5 };
-  return <span style={st}>Needs info: {children}</span>;
 }

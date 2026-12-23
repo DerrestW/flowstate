@@ -1,6 +1,8 @@
+import Image from "next/image";
+import ProjectExamples from "@/components/ProjectExamples";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SiteNav, SiteFooter, EventInquiryForm, Needs } from "@/components/shared";
+import { SiteNav, SiteFooter, EventInquiryForm } from "@/components/shared";
 
 export const metadata: Metadata = {
   title: "Waterfront & Activation Consulting — City Activations",
@@ -44,12 +46,6 @@ const REPORT = [
   ["Go-to-market recommendations", "Messaging, timing and channels for your launch."],
 ];
 
-const EXPERIENCE = [
-  { img: "/email/slide-aerial.jpg", alt: "The Urban Slide on a closed downtown street", place: "City of Hampton, Virginia", t: "The Urban Slide", d: "A permitted downtown street closure, built and operated by our crew." },
-  { img: "/events/lake-austin-lights/hero.jpg", alt: "Boats cruising through a tunnel of holiday lights", place: "Austin, Texas", t: "Lake Austin Lights", d: "A holiday light cruise run from the water on Lake Austin." },
-  { img: "/img-light-show.png", alt: "A lakeside venue lit for the holidays", place: "Austin, Texas", t: "Donut boats and light show at Mozart's", d: "Day-to-day waterfront rentals and a seasonal light show." },
-];
-
 function Cover({ c }: { c: typeof COVERS[number] }) {
   return (
     <div style={{ background: "#fff", borderRadius: 10, padding: 28, aspectRatio: "8.5 / 11", display: "flex", flexDirection: "column", boxShadow: "0 1px 2px rgba(15,27,45,.06),0 18px 40px rgba(15,27,45,.12)" }}>
@@ -72,11 +68,9 @@ export default function ConsultingPage() {
         .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
         .gh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end}
         .gr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
-        .ph img{transition:transform .6s ease}.ph:hover img{transform:scale(1.04)}
         @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:minmax(0,1fr)}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
         @media (max-width:760px){.g4,.g2,.g3,.gh{grid-template-columns:minmax(0,1fr)}.gh{gap:28px}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (max-width:420px){.g5{grid-template-columns:minmax(0,1fr)}}
-        @media (prefers-reduced-motion:reduce){.ph img{transition:none}}
       `}</style>
       <SiteNav />
 
@@ -98,7 +92,7 @@ export default function ConsultingPage() {
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(10px,2vw,24px)", boxSizing: "border-box" }}>
-        <div style={{ borderRadius: "clamp(16px,2vw,24px)", overflow: "hidden" }}><img src="/img-donut-boat-hut.png" alt="A donut boat and paddleboard rental station on Lake Austin" fetchPriority="high" style={{ width: "100%", aspectRatio: "21 / 9", minHeight: 300, objectFit: "cover", display: "block" }} /></div>
+        <div style={{ borderRadius: "clamp(16px,2vw,24px)", overflow: "hidden" }}><Image width={1088} height={1500} sizes="(max-width: 1280px) 96vw, 1232px" priority src="/field/mozarts-dock.jpg" alt="The dock for boat and paddleboard rentals on Lake Austin" style={{ width: "100%", height: "auto", aspectRatio: "21 / 9", minHeight: 300, objectFit: "cover", objectPosition: "center 60%", display: "block" }} /></div>
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "28px clamp(20px,4vw,40px) 0", boxSizing: "border-box" }}>
@@ -113,7 +107,7 @@ export default function ConsultingPage() {
       <section style={WRAP}>
         <div style={EYEBROW}>Services</div>
         <h2 style={{ ...H2, maxWidth: 760 }}>What we help with.</h2>
-        <p style={{ margin: "12px 0 0", color: BODY, maxWidth: 620 }}>Water is where we started. The same work applies to parks, plazas, streets and festival grounds.</p>
+        <p style={{ margin: "12px 0 0", color: BODY, maxWidth: 620 }}>We assess access, demand, operating costs and staffing for waterfronts, parks, plazas, streets and festival grounds.</p>
         <div className="g4" style={{ marginTop: 36 }}>
           {SERVICES.map(([t, d], i) => (
             <div key={t} style={{ border: `1px solid ${LINE}`, borderRadius: 18, padding: 26 }}>
@@ -194,18 +188,8 @@ export default function ConsultingPage() {
       {/* EXPERIENCE */}
       <section style={WRAP}>
         <div style={EYEBROW}>Operating experience</div>
-        <h2 style={H2}>We&apos;ve run it ourselves.</h2>
-        <div className="g3" style={{ marginTop: 36, gap: "28px 24px" }}>
-          {EXPERIENCE.map(e => (
-            <div key={e.t} className="ph">
-              <div style={{ borderRadius: 18, overflow: "hidden" }}><img src={e.img} alt={e.alt} loading="lazy" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", display: "block" }} /></div>
-              <div style={{ marginTop: 16, fontSize: 13, fontWeight: 700, color: SUB }}>{e.place}</div>
-              <h3 style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 700, color: INK }}>{e.t}</h3>
-              <p style={{ margin: "6px 0 0", color: BODY, fontSize: 15 }}>{e.d}</p>
-              <div style={{ marginTop: 8 }}><Needs>your role and a verified result</Needs></div>
-            </div>
-          ))}
-        </div>
+        <h2 style={H2}>What we’ve learned on site.</h2>
+        <ProjectExamples planning />
       </section>
 
       {/* FORM */}
