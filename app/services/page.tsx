@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { SiteNav, SiteFooter, DC, GRAD, BLUE, ORANGE, NAVY, NAVY_MID, NAVY_CARD, SAND, MUTED, DIM, BORDER, GradientBtn, EventInquiryForm } from "@/components/shared";
 
 const EVENT_SERVICES = [
@@ -12,7 +13,7 @@ const EVENT_SERVICES = [
 
 const MARKETING_SERVICES = [
   { icon:"📱", title:"Social Media & Content", color:"#6D28D9", tagline:"Audiences built from zero.", desc:"Organic social media strategy, content creation, and community management across Instagram, Facebook, and TikTok.", includes:["Content strategy","Photo and video","Community management","Stories and reels","Audience growth","Analytics reporting"] },
-  { icon:"🎯", title:"Paid Media", color:BLUE, tagline:"We fill seats with data.", desc:"Meta, Google, and TikTok ad campaigns. We've managed $1M+ monthly in paid media — we know what converts.", includes:["Meta ads","Google ads","TikTok ads","Audience targeting","A/B testing","ROAS optimization"] },
+  { icon:"🎯", title:"Paid Media", color:BLUE, tagline:"Test the message before scaling up.", desc:"We manage Meta, Google and TikTok campaigns, compare creative and track bookings when ticketing data is available.", includes:["Meta ads","Google ads","TikTok ads","Audience targeting","A/B testing","ROAS optimization"] },
   { icon:"🤝", title:"Influencer Marketing", color:"#BE185D", tagline:"The right voices at the right moment.", desc:"Local creators, food bloggers, and community voices who amplify every activation. We handle outreach, contracts, and content review.", includes:["Influencer identification","Outreach and contracts","Brief creation","Content review","Placements","Performance tracking"] },
   { icon:"📧", title:"Email & SMS Marketing", color:ORANGE, tagline:"Own your audience.", desc:"List building, segmentation, and campaigns that drive ticket sales, event awareness, and repeat attendance.", includes:["List building","Campaign design","Segmentation","Automated flows","A/B testing","Revenue attribution"] },
   { icon:"🗞", title:"Press & Media Relations", color:"#8A6A1F", tagline:"Get the coverage that counts.", desc:"Local and regional press outreach, press kit creation, and media coordination for pre-event buzz and post-event coverage.", includes:["Press kit","Media list","Story pitching","Press releases","Media day","Coverage tracking"] },
@@ -43,20 +44,22 @@ export default function ServicesPage() {
     <div style={{ fontFamily:"'Manrope',sans-serif", background:NAVY, color:SAND }}>
       <style>{`
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
-        @media(max-width:768px){.two-col{grid-template-columns:1fr!important}.four-col{grid-template-columns:1fr 1fr!important}.three-col{grid-template-columns:1fr!important}}
+        .four-col > div{min-width:0;overflow-wrap:anywhere}
+        @media(max-width:920px){.two-col{grid-template-columns:minmax(0,1fr)!important}.four-col{grid-template-columns:repeat(2,minmax(0,1fr))!important}.three-col{grid-template-columns:minmax(0,1fr)!important}}
+        @media(max-width:560px){.four-col > div{padding:1rem .5rem!important}}
       `}</style>
       <SiteNav/>
 
       {/* HERO */}
-      <section style={{ paddingTop:64, padding:"88px 1.5rem 5rem", background:NAVY_MID }}>
+      <section style={{ padding:"96px 1.5rem 4rem", background:NAVY_MID }}>
         <div style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1fr", gap:"4rem", alignItems:"center" }} className="two-col">
           <div>
             <div style={{ fontSize:14, fontWeight:700, color:BLUE, marginBottom:"0.75rem" }}>Full-Service City Activation Partner</div>
-            <h1 style={{ ...DC, fontSize:"clamp(44px,7vw,82px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"1.5rem" }}>
+            <h1 style={{ ...DC, fontSize:"clamp(32px,6vw,72px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"1.5rem" }}>
               Event operations, marketing and media buying.
             </h1>
             <p style={{ fontSize:17, color:MUTED, lineHeight:1.75, fontWeight:400, marginBottom:"2rem" }}>
-              We're the only partner in the room who can produce your event, market your destination, <em>and</em> run your paid media. From permits and staffing to programmatic campaigns and influencer buys — one team, one contract, full accountability.
+              We handle event logistics and work with your tourism team on local partnerships, creator campaigns and paid media.
             </p>
             <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap" }}>
               <GradientBtn href="#contact" size="lg">Get a Proposal</GradientBtn>
@@ -66,12 +69,12 @@ export default function ServicesPage() {
             </div>
             </div>
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"1rem" }} className="four-col">
-            {[["65+","Events nationwide"],["$1M+","Monthly ad spend managed"],["39K+","Owned social followers"],["2012","Founded in Houston"]].map(([val,label]) => (
-              <div key={label} style={{ padding:"1.5rem", background:NAVY_CARD, borderRadius:16, border:BORDER, textAlign:"center", position:"relative", overflow:"hidden" }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:"0.75rem" }} className="four-col">
+            {[["65+","Events nationwide"],["700 ft","Urban Slide in Lynchburg"],["2,000+","People downtown for Hill City Slide in 2024"],["2012","Founded in Houston"]].map(([val,label]) => (
+              <div key={label} style={{ padding:"1rem 0.4rem", background:NAVY_CARD, borderRadius:16, border:BORDER, textAlign:"center", position:"relative", overflow:"hidden" }}>
                 <div style={{ position:"absolute", top:0, left:0, right:0, height:2, background:GRAD }}/>
-                <div style={{ ...DC, fontSize:36, background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", paddingTop:4 }}>{val}</div>
-                <div style={{ fontSize:10, color:DIM, fontWeight:600, marginTop:4 }}>{label}</div>
+                <div style={{ ...DC, fontSize:"clamp(22px,4vw,36px)", background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", paddingTop:4 }}>{val}</div>
+                <div style={{ fontSize:13, color:DIM, fontWeight:600, marginTop:4 }}>{label}</div>
               </div>
             ))}
           </div>
@@ -93,61 +96,23 @@ export default function ServicesPage() {
       </section>
 
       {/* DESTINATION MARKETING */}
-      <section id="destination-marketing" style={{ padding:"5rem 1.5rem", background:NAVY }}>
+      <section id="destination-marketing" style={{ scrollMarginTop:64, padding:"5rem 1.5rem", background:NAVY }}>
         <div style={{ maxWidth:1100, margin:"0 auto" }}>
           <div style={{ marginBottom:"3rem" }}>
             <div style={{ fontSize:14, fontWeight:700, color:"#6D28D9", marginBottom:"0.75rem" }}>Category 02</div>
             <h2 style={{ ...DC, fontSize:"clamp(32px,5vw,56px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"0.75rem" }}>Destination marketing</h2>
-            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:640 }}>We don't just run your event — we build the audience before the first ticket goes on sale. Owned platforms, paid media, influencers, and press working as one system.</p>
+            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:640 }}>We use social listening and your own search and booking data to shape a campaign theme. Then we plan the media, coordinate local partners and report on visitor actions.</p>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"1.25rem", marginBottom:"4rem" }} className="three-col">
             {MARKETING_SERVICES.map(s => <ServiceCard key={s.title} s={s}/>)}
           </div>
 
-          {/* ThingsToDoInAustin */}
-          <div style={{ background:NAVY_CARD, borderRadius:24, overflow:"hidden", border:"0.5px solid rgba(139,60,247,0.35)" }}>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr" }} className="two-col">
-              <div style={{ padding:"3rem" }}>
-                <div style={{ fontSize:14, fontWeight:700, color:"#6D28D9", marginBottom:12 }}>Live Proof of Concept</div>
-                <div style={{ ...DC, fontSize:"clamp(26px,4vw,44px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"1rem" }}>Things to do<br/>In Austin</div>
-                <p style={{ fontSize:15, color:MUTED, lineHeight:1.75, fontWeight:400, marginBottom:"1.5rem" }}>
-                  We didn't just pitch destination marketing — we built it. ThingsToDoInAustin.com is a live discovery platform we created and operate, proving the model before we bring it to your city.
-                </p>
-                <p style={{ fontSize:15, color:MUTED, lineHeight:1.75, fontWeight:400, marginBottom:"1.5rem" }}>
-                  When we run an event in Austin, it hits 39,000+ people who are actively looking for things to do. That's the difference between renting someone else's audience and owning yours.
-                </p>
-                <div style={{ display:"flex", gap:"0.75rem", flexWrap:"wrap", marginBottom:"2rem" }}>
-                  {["Event discovery","Weekend plans","Local events","Dining guides","Things to do"].map(tag => (
-                    <span key={tag} style={{ fontSize:11, padding:"4px 14px", borderRadius:999, background:"rgba(139,60,247,0.12)", color:"#6D28D9", border:"0.5px solid rgba(139,60,247,0.3)" }}>{tag}</span>
-                  ))}
-                </div>
-                <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap" }}>
-                  <GradientBtn href="https://thingstodoinaustin.com" size="md">Visit the Platform →</GradientBtn>
-                  <a href="#contact" style={{ fontSize:13, fontWeight:600, color:MUTED, display:"inline-flex", alignItems:"center", gap:6, letterSpacing:"0.06em", textTransform:"uppercase" }}>Build this for my city →</a>
-                </div>
-              </div>
-              <div style={{ background:`linear-gradient(135deg,rgba(139,60,247,0.12) 0%,rgba(33,150,243,0.08) 100%)`, padding:"3rem", display:"flex", flexDirection:"column", justifyContent:"center", gap:"1.25rem", borderLeft:"0.5px solid rgba(139,60,247,0.2)" }}>
-                <div style={{ fontSize:13, fontWeight:700, color:SAND, marginBottom:4 }}>Platform Stats</div>
-                {[
-                  { val:"11.4K", label:"Instagram followers", icon:"📸", color:"#BE185D" },
-                  { val:"18K", label:"Facebook Group members", icon:"👥", color:BLUE },
-                  { val:"10K", label:"Facebook Page fans", icon:"📘", color:BLUE },
-                  { val:"39K+", label:"Total owned audience", icon:"🎯", color:"#6D28D9" },
-                ].map(s => (
-                  <div key={s.label} style={{ display:"flex", alignItems:"center", gap:14, padding:"1.25rem", background:"#E3E8EE", borderRadius:12, border:"0.5px solid #E3E8EE" }}>
-                    <span style={{ fontSize:22, flexShrink:0 }}>{s.icon}</span>
-                    <div style={{ flex:1 }}>
-                      <div style={{ ...DC, fontSize:32, background:`linear-gradient(90deg,${s.color},#6D28D9)`, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>{s.val}</div>
-                      <div style={{ fontSize:12, color:MUTED, marginTop:1, fontWeight:400 }}>{s.label}</div>
-                    </div>
-                  </div>
-                ))}
-                <div style={{ padding:"1rem", background:"rgba(139,60,247,0.08)", borderRadius:12, border:"0.5px solid rgba(139,60,247,0.2)" }}>
-                  <div style={{ fontSize:12, fontWeight:700, color:"#6D28D9", marginBottom:4 }}>The pitch to your city:</div>
-                  <div style={{ fontSize:13, color:MUTED, lineHeight:1.6 }}>"We can build this for your market — a permanent audience asset that promotes every activation you run for years."</div>
-                </div>
-              </div>
-            </div>
+          <div style={{ background:NAVY_MID, borderRadius:20, padding:"clamp(20px,4vw,40px)" }}>
+            <h3 style={{ ...DC, fontSize:"clamp(24px,3.8vw,34px)", lineHeight:1.18 }}>How we promoted Lake Austin Lights</h3>
+            <p style={{ margin:"14px 0", maxWidth:740, overflowWrap:"anywhere" }}>
+              Our team published a holiday guide on ThingsToDoInAustin.com and promoted a giveaway for five pairs of cruise tickets through our newsletter and Instagram account, <a href="https://www.instagram.com/doingthingsinaustin/" style={{ color:"#1559ae", textDecoration:"underline" }}>@doingthingsinaustin</a>.
+            </p>
+            <Link href="/destination-marketing" style={{ display:"inline-block", fontSize:16, color:"#1559ae", fontWeight:800 }}>See the Austin and Virginia campaigns <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -158,7 +123,7 @@ export default function ServicesPage() {
           <div style={{ marginBottom:"3rem" }}>
             <div style={{ fontSize:14, fontWeight:700, color:ORANGE, marginBottom:"0.75rem" }}>Category 03</div>
             <h2 style={{ ...DC, fontSize:"clamp(32px,5vw,56px)", lineHeight:1.08, letterSpacing:"-0.03em", marginBottom:"0.75rem" }}>Media buying</h2>
-            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:640 }}>We don't just run events — we run campaigns. With $1M+ in monthly ad spend managed across enterprise accounts, we bring performance marketing discipline to every city activation we touch.</p>
+            <p style={{ fontSize:16, color:MUTED, fontWeight:400, maxWidth:640 }}>We manage paid campaigns alongside event operations. With $1M+ in monthly ad spend managed across enterprise accounts, we bring performance marketing discipline to every city activation we touch.</p>
           </div>
 
           {/* Proof bar */}
@@ -167,12 +132,12 @@ export default function ServicesPage() {
               ["$1M+","Monthly ad spend managed","💰"],
               ["Meta + Google","Primary platforms","🎯"],
               ["TikTok + YouTube","Video & social","📱"],
-              ["Enterprise-level","Campaign management","🏢"],
+              ["Weekly","Campaign reporting","📋"],
             ].map(([val,label,icon]) => (
               <div key={label} style={{ padding:"1.5rem", background:NAVY_CARD, borderRadius:14, border:BORDER, textAlign:"center", position:"relative", overflow:"hidden" }}>
                 <div style={{ position:"absolute", top:0, left:0, right:0, height:2, background:`linear-gradient(90deg,${ORANGE},#6D28D9)` }}/>
                 <div style={{ fontSize:22, marginBottom:8, paddingTop:4 }}>{icon}</div>
-                <div style={{ ...DC, fontSize:24, color:SAND, marginBottom:4 }}>{val}</div>
+                <div style={{ ...DC, fontSize:"clamp(17px,4vw,23px)", color:SAND, marginBottom:4 }}>{val}</div>
                 <div style={{ fontSize:11, color:DIM, fontWeight:600, textTransform:"uppercase", letterSpacing:"0.06em" }}>{label}</div>
               </div>
             ))}

@@ -57,13 +57,14 @@ const NAV_ITEMS = [
   { label:"Consulting", href:"/consulting", children:[
     { label:"Consulting services", href:"/consulting" },
     { label:"Conversation reports", href:"/consulting#research" },
+    { label:"Lake Austin report", href:"/consulting/lake-austin-conversation-report" },
     { label:"Sample feasibility study", href:"/consulting/sample-feasibility-study" },
   ]},
   { label:"Services", href:"/services", children:[
-    { label:"DMO marketing", href:"/#dmo" },
+    { label:"Destination marketing", href:"/destination-marketing" },
     { label:"Ticketing (Townfetti)", href:"https://townfetti.com" },
     { label:"Event Operations", href:"/services#event-operations" },
-    { label:"Destination Marketing", href:"/services#destination-marketing" },
+    { label:"Campaign services", href:"/services#destination-marketing" },
     { label:"Media Buying", href:"/services#media-buying" },
   ]},
   { label:"Live now", href:"/live" },
@@ -157,7 +158,7 @@ export function SiteNav() {
 
 export function SiteFooter() {
   const cols: { title: string; links: [string,string][] }[] = [
-    { title:"Services", links:[["Event production","/events"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["DMO marketing","/#dmo"],["Ticketing (Townfetti)","https://townfetti.com"]] },
+    { title:"Services", links:[["Event production","/events"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["Destination marketing","/destination-marketing"],["Ticketing (Townfetti)","https://townfetti.com"]] },
     { title:"Company", links:[["Our story","/#story"],["Our team","/#team"],["Case studies","/#work"],["For procurement","/#capabilities"],["Live now","/live"],["Contact","/#contact"]] },
   ];
   return (

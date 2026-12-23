@@ -1,3 +1,4 @@
+import { homeCopy, siteMetadata } from "@/lib/siteMetadata";
 import Image from "next/image";
 import { Cover } from "@/components/Cover";
 import { DockPhoto } from "@/components/DockPhoto";
@@ -6,6 +7,8 @@ import styles from "./home.module.css";
 import ProjectExamples from "@/components/ProjectExamples";
 import Link from "next/link";
 import { SiteNav, SiteFooter, EventInquiryForm } from "@/components/shared";
+
+export const metadata = siteMetadata({ ...homeCopy, path: "/" });
 
 const INK = "#0F1B2D", BODY = "#4A5767", SUB = "#5B6878", ACCENT = "#1D6FE0", LINE = "#E3E8EE", SOFT = "#F4F6F8";
 
@@ -17,7 +20,7 @@ const CARD: React.CSSProperties = { background: "#fff", borderRadius: 18, paddin
 const SERVE = [
   { t: "City governments", d: "Signature events that bring residents and visitors downtown, with permitting and safety handled.", icon: "M12 28V17l8-5 8 5v11M17 28v-6h6v6" },
   { t: "Parks & recreation", d: "Lake and park programs, rentals and concessions that earn revenue and stay safe.", icon: "M20 11l-6 9h4l-5 7h14l-5-7h4z M20 27v3" },
-  { t: "DMOs & tourism bureaus", d: "Destination campaigns and signature events that fill hotel rooms and put your city on the map.", icon: "M14 18a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M20 24v6M15 30h10" },
+  { t: "DMOs & tourism bureaus", d: "Local events and campaigns that give visitors a reason to plan a weekend trip.", icon: "M14 18a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M20 24v6M15 30h10" },
   { t: "Downtown districts", d: "Street activations that drive foot traffic to local businesses on the days it matters.", icon: "M11 29h18M13 29V16h5v13M22 29V12h5v17" },
 ];
 
@@ -214,7 +217,7 @@ export default function Home() {
           {[
             { href: "/consulting", tag: "New", tagColor: "#C2410C", t: "Consulting & feasibility", d: "Compare sites, estimate costs and see what it takes to operate a program.", cta: "Explore consulting →" },
             { href: "https://townfetti.com", tag: "Our platform", tagColor: SUB, t: "Ticketing by Townfetti", d: "Timed entry, capacity limits and sponsor codes, with sales data you can share with council.", cta: "Visit Townfetti →" },
-            { href: "#dmo", tag: "For DMOs", tagColor: SUB, t: "DMO & destination marketing", d: "Visitor campaigns, paid media, content and our own local audiences, for DMOs and the events they promote.", cta: "See DMO services →" },
+            { href: "/destination-marketing", tag: "For DMOs", tagColor: SUB, t: "DMO & destination marketing", d: "Plan a campaign with local partners, paid media and creators. See examples from three cities.", cta: "See DMO services →" },
           ].map(c => (
             <Link key={c.t} href={c.href} style={{ color: INK, border: `1px solid ${LINE}`, borderRadius: 18, padding: 24 }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: c.tagColor }}>{c.tag}</div>
@@ -227,20 +230,16 @@ export default function Home() {
       </section>
 
       {/* DMO */}
-      <section id="dmo" style={{ background: SOFT }}>
+      <section id="dmo" style={{ background: SOFT, scrollMarginTop: 72 }}>
         <div style={WRAP}>
           <div className="gd">
             <div style={{ borderRadius: 18, overflow: "hidden" }}><Image width={600} height={400} sizes="(max-width: 760px) 94vw, 575px" src="/email/slide-arches.jpg" alt="Riders under the orange arches of The Urban Slide" loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "5 / 4", objectFit: "cover", display: "block" }} /></div>
             <div>
               <div style={EYEBROW}>For DMOs &amp; tourism bureaus</div>
-              <h2 style={H2}>Give visitors a reason to come, and to stay the night.</h2>
-              <p style={{ margin: "14px 0 0", color: BODY, fontSize: 17 }}>We plan destination campaigns around events people travel for, then promote them where visitors are already looking.</p>
-              <div style={{ marginTop: 22 }}>
-                {[["Signature events", " built to drive weekend trips and hotel stays"], ["Visitor campaigns", " using paid social, search and local content in the cities your visitors come from"], ["Creators and local audiences,", " including our own channels such as ThingsToDoInAustin.com"], ["Reporting", " on reach, ticket sales and visitor origin for your board"]].map(([b, r], i, arr) => (
-                  <div key={b} style={{ display: "flex", gap: 14, padding: "13px 0", borderTop: "1px solid #DCE2E9", borderBottom: i === arr.length - 1 ? "1px solid #DCE2E9" : undefined }}><Check /><span><strong style={{ color: INK }}>{b}</strong>{r}</span></div>
-                ))}
-              </div>
-              <Link href="#contact" style={{ display: "inline-block", marginTop: 24, background: INK, color: "#fff", padding: "15px 24px", borderRadius: 999, fontWeight: 700 }}>Talk about a campaign</Link>
+              <h2 style={H2}>Give visitors a reason to stay.</h2>
+              <p style={{ margin: "16px 0 0", color: BODY, fontSize: 17 }}>In Lynchburg, a slide wristband doubled as a pass to downtown deals. In Austin, we used ThingsToDoInAustin.com, Instagram and email to help visitors plan a holiday cruise.</p>
+              <p style={{ margin: "14px 0 0", color: BODY }}>We help tourism teams choose a theme, bring local businesses on board and track what visitors do next.</p>
+              <Link href="/destination-marketing" style={{ display: "inline-block", marginTop: 24, background: INK, color: "#fff", padding: "14px 22px", borderRadius: 999, fontWeight: 700 }}>See three local campaigns <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </div>

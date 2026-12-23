@@ -1,11 +1,12 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { siteMetadata } from "@/lib/siteMetadata";
 import { SiteNav, SiteFooter } from "@/components/shared";
 
-export const metadata: Metadata = {
-  title: "Sample Feasibility Study: Lakefront Activation — City Activations",
-  description: "A sample City Activations feasibility study for a hypothetical municipal lake, showing the structure and depth of our reports.",
-};
+export const metadata = siteMetadata({
+  path: "/consulting/sample-feasibility-study",
+  title: "Sample Lakefront Feasibility Study | City Activations",
+  description: "Explore an illustrative study of a municipal lake, including site access, boat rentals, staffing, concessions and seasonal operating costs.",
+});
 
 const INK = "#0F1B2D", BODY = "#4A5767", SUB = "#5B6878", ACCENT = "#1D6FE0", LINE = "#E3E8EE", SOFT = "#F4F6F8";
 const WRAP: React.CSSProperties = { maxWidth: 1040, margin: "0 auto", padding: "clamp(48px,7vw,88px) clamp(20px,4vw,40px) 0", boxSizing: "border-box" };

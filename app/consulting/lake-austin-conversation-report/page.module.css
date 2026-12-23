@@ -1,0 +1,71 @@
+.main { color: #0d2036; overflow-wrap: anywhere; }
+.hero { background: #f0f5fb; }
+.intro, .body {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.5vw, 48px);
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+  padding-top: clamp(114px, 10.5vw, 138px);
+  padding-bottom: clamp(50px, 6vw, 76px);
+}
+.kicker { font-size: 14px; color: #1559ae; font-weight: 800; }
+.back, .links a {
+  color: #174e93;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.back { display: inline-block; margin-bottom: 32px; font-size: 15px; }
+.intro h1, .body h2 {
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+  font-size: clamp(39px, 5.35vw, 66px);
+  text-wrap: balance;
+  margin-top: 10px;
+}
+.intro p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.65vw, 20px);
+  line-height: 1.55;
+  max-width: 51ch;
+}
+.cover {
+  display: block;
+  width: min(100%, 351px);
+  justify-self: center;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(8, 32, 61, .22);
+}
+.cover img { display: block; width: 100%; height: auto; }
+.body { max-width: 984px; padding-block: clamp(48px, 6vw, 80px); }
+.body h2 { font-size: clamp(30px, 3.7vw, 43px); }
+.body dl { margin: 30px 0; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  gap: 28px;
+  padding-block: 24px;
+  border-top: 1px solid #d6e0ed;
+}
+.row dt { font-weight: 800; font-size: 19px; }
+.row dd { font-size: 17px; line-height: 1.65; color: #435367; }
+.note { padding: clamp(20px, 3.2vw, 32px); background: #f2f6fa; border-radius: 16px; margin-bottom: 30px; }
+.note h3 { font-size: 19px; font-weight: 800; }
+.note p { font-size: 15px; margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 15px 32px; margin-top: 28px; }
+.main a:focus-visible { outline: 3px solid #ff743f; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .intro { grid-template-columns: minmax(0,1fr); padding-top: 94px; gap: 32px; }
+  .back { margin-bottom: 24px; }
+  .intro h1 { font-size: clamp(34px, 9vw, 48px); }
+  .cover { width: min(242px, 80%); }
+  .row { grid-template-columns: 1fr; gap: 6px; padding-block: 20px; }
+  .row dd { font-size: 16px; }
+}

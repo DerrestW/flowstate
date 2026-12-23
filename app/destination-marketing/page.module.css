@@ -1,0 +1,73 @@
+.main { overflow-wrap: anywhere; }
+.main [id] { scroll-margin-top: 74px; }
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(52px, 6.5vw, 88px) clamp(21px, 4.5vw, 50px);
+}
+.main h2 {
+  margin: 10px 0 0;
+  max-width: 22ch;
+  font-size: clamp(32px, 4.1vw, 50px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.kicker, .place { color: #185db5; font-size: 14px; font-weight: 800; }
+.place { color: #ae4115; }
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 6%;
+  margin-top: clamp(32px, 4vw, 50px);
+  padding-top: clamp(26px, 3.6vw, 44px);
+  border-top: 1px solid #ced8e5;
+}
+.example h3 {
+  max-width: 19ch;
+  margin: 10px 0 0;
+  font-weight: 800;
+  font-size: clamp(24px, 2.65vw, 33px);
+  line-height: 1.18;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.copy, .grid p, .sample p { font-size: clamp(16px, 1.45vw, 17px); line-height: 1.65; }
+.copy p { margin: 0 0 16px; }
+.copy strong { color: #0d2036; font-weight: 800; }
+.fact { border-left: 3px solid #ff612e; padding-left: 16px; }
+.copy a { color: #1558a9; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+.copy a:hover { color: #0d2036; }
+.links { display: flex; gap: 10px 24px; flex-wrap: wrap; }
+.services { background: #f2f6fa; }
+.services h2 { max-width: none; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; margin-top: 36px; }
+.grid h3 { font-weight: 800; font-size: 21px; letter-spacing: -.025em; line-height: 1.25; }
+.grid p { margin-top: 10px; font-size: 16px; }
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 14px 22px;
+  background: #0d2036;
+  border-radius: 32px;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.45;
+  font-size: 15px;
+}
+.primary:hover { background: #165fb9; }
+.sample { background: #0d2036; }
+.sample h2 { color: #fff; max-width: none; }
+.sample p { max-width: 64ch; color: #dbe8f8; margin-top: 16px; }
+.sample .kicker { color: #a6cbff; }
+.sample .primary { background: #fff; color: #0d2036; }
+.sample .primary:hover { background: #dbe8f8; }
+.main a:focus-visible { outline: 3px solid #ff7c42; outline-offset: 4px; }
+@media (max-width: 810px) {
+  .example { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .example h3 { max-width: 28ch; margin-top: 6px; }
+  .grid { grid-template-columns: 1fr; gap: 26px; margin-top: 26px; }
+}

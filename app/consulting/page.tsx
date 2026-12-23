@@ -1,13 +1,17 @@
 import { DockPhoto } from "@/components/DockPhoto";
 import ProjectExamples from "@/components/ProjectExamples";
 import Link from "next/link";
-import type { Metadata } from "next";
+import Image from "next/image";
+import { siteMetadata } from "@/lib/siteMetadata";
+import { reportCover, reportPath } from "@/lib/conversationReport";
+import ReportDownload from "@/components/ReportDownload";
 import { SiteNav, SiteFooter, EventInquiryForm } from "@/components/shared";
 
-export const metadata: Metadata = {
-  title: "Waterfront & Activation Consulting — City Activations",
-  description: "Feasibility studies, conversation reports, and operations, safety and revenue plans for lakes, waterfronts and public spaces.",
-};
+export const metadata = siteMetadata({
+  path: "/consulting",
+  title: "Feasibility Studies & Social Listening | City Activations",
+  description: "Assess demand and costs for a city event or waterfront. Download the Lake Austin conversation report or read a sample feasibility study.",
+});
 
 const INK = "#0F1B2D", BODY = "#4A5767", SUB = "#5B6878", ACCENT = "#1D6FE0", LINE = "#E3E8EE", SOFT = "#F4F6F8";
 const WRAP: React.CSSProperties = { maxWidth: 1280, margin: "0 auto", padding: "clamp(56px,8vw,104px) clamp(20px,4vw,40px)", boxSizing: "border-box" };
@@ -20,15 +24,9 @@ const SERVICES = [
   ["Activity & rental planning", "Which activities fit, how rentals and concessions run, and the equipment, staff and permits involved."],
   ["Revenue & pricing", "Ticketing, rental, concession and sponsorship models, benchmarked against comparable sites."],
   ["Safety & event operations", "Capacity, crowd flow, vendor coordination and emergency procedures."],
-  ["Conversation reports", "What residents, visitors and media are saying, so your launch plan reflects real sentiment."],
+  ["Conversation reports", "See what visitors ask, what residents worry about and what to address in your campaign."],
   ["DMO & destination marketing", "Visitor campaigns, paid media and content for DMOs and tourism bureaus."],
   ["Community outreach", "Resident engagement, launch campaigns and partner outreach for the first season."],
-];
-
-const COVERS = [
-  { kind: "Feasibility study", title: "Lakefront Activation", prepared: "Prepared for a municipal parks department", h: "Lakefront activation", d: "Rentals, events and concessions on a municipal lake.", href: "/consulting/sample-feasibility-study" },
-  { kind: "Feasibility study", title: "Downtown Street Event", prepared: "Prepared for a downtown district", h: "Street closure events", d: "Routing, permits, capacity and sponsor revenue.", href: null },
-  { kind: "Operations plan", title: "Park Concessions & Rentals", prepared: "Prepared for a parks and recreation department", h: "Park operations", d: "Staffing, pricing and safety for a rental program.", href: null },
 ];
 
 const STEPS = [
@@ -38,25 +36,6 @@ const STEPS = [
   ["Recommend", "A written, costed plan presented to your team."],
   ["Launch", "Optional first-season support and review."],
 ];
-
-const REPORT = [
-  ["Themes and sentiment", "What people talk about most, and how they feel about it."],
-  ["Sensitivities to plan around", "Concerns like noise, parking, access, cost or past events."],
-  ["Audiences and local voices", "Who drives the conversation and where it happens."],
-  ["Go-to-market recommendations", "Messaging, timing and channels for your launch."],
-];
-
-function Cover({ c }: { c: typeof COVERS[number] }) {
-  return (
-    <div style={{ background: "#fff", borderRadius: 10, padding: 28, aspectRatio: "8.5 / 11", display: "flex", flexDirection: "column", boxShadow: "0 1px 2px rgba(15,27,45,.06),0 18px 40px rgba(15,27,45,.12)" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: SUB }}><span>Sample report</span><span>City Activations</span></div>
-      <div style={{ marginTop: "auto", fontSize: 13, fontWeight: 700, color: ACCENT }}>{c.kind}</div>
-      <div style={{ marginTop: 8, fontWeight: 800, fontSize: 26, lineHeight: 1.1, letterSpacing: "-0.02em", color: INK }}>{c.title}</div>
-      <div style={{ marginTop: 18, height: 1, background: LINE }} />
-      <div style={{ marginTop: 12, fontSize: 12, color: SUB }}>{c.prepared}</div>
-    </div>
-  );
-}
 
 export default function ConsultingPage() {
   return (
@@ -85,7 +64,8 @@ export default function ConsultingPage() {
             <p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,19px)", color: BODY }}>We help cities assess demand, costs and revenue before investing in a site.</p>
             <div style={{ marginTop: 22, display: "flex", flexWrap: "wrap", gap: 12 }}>
               <Link href="#consult" style={{ background: INK, color: "#fff", padding: "15px 24px", borderRadius: 999, fontWeight: 700 }}>Request a consultation</Link>
-              <Link href="/consulting/sample-feasibility-study" style={{ color: INK, padding: "14px 24px", borderRadius: 999, border: "1px solid #C9D2DC", fontWeight: 700 }}>Read a sample study</Link>
+              <Link href="/consulting/sample-feasibility-study" style={{ color: INK, padding: "14px 24px", borderRadius: 999, border: "1px solid #C9D2DC", fontWeight: 700 }}>Sample feasibility study</Link>
+              <a href="#research" style={{ alignSelf: "center", fontWeight: 700, color: "#1559ae", padding: "10px 0" }}>Lake Austin conversation report ↓</a>
             </div>
           </div>
         </div>
@@ -122,52 +102,41 @@ export default function ConsultingPage() {
       </section>
 
       {/* RESEARCH */}
-      <section id="research" style={{ background: INK, color: "#fff" }}>
+      <section id="research" style={{ background: "#0d2036", color: "#fff", scrollMarginTop: 70 }}>
         <div style={WRAP}>
           <div className="gr">
             <div>
-              <div style={{ ...EYEBROW, color: "#7DB3FF" }}>Research &amp; insights</div>
-              <h2 style={{ ...H2, color: "#fff" }}>Know what people are saying before you launch.</h2>
-              <p style={{ margin: "16px 0 0", color: "#C3CDDA", fontSize: 17, maxWidth: 560 }}>Our conversation reports look at what residents, visitors and media already say about your site, your event or your city. Your go-to-market plan then reflects real sentiment, and the sensitive topics are known before opening day.</p>
-              <div className="g2" style={{ marginTop: 28 }}>
-                <div style={{ background: "#16263D", border: "1px solid #2A3B54", borderRadius: 16, padding: 22 }}><h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#fff" }}>Earned conversation</h3><p style={{ margin: "6px 0 0", color: "#B8C3D1", fontSize: 15 }}>News coverage, public social posts, reviews, forums and community groups.</p></div>
-                <div style={{ background: "#16263D", border: "1px solid #2A3B54", borderRadius: 16, padding: 22 }}><h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#fff" }}>Owned conversation</h3><p style={{ margin: "6px 0 0", color: "#B8C3D1", fontSize: 15 }}>Comments, replies, messages and survey responses on your own channels.</p></div>
+              <div style={{ ...EYEBROW, color: "#92BEFF" }}>Conversation reports</div>
+              <h2 style={{ ...H2, color: "#fff", maxWidth: 600 }}>What do visitors ask before they book?</h2>
+              <p style={{ marginTop: 16, color: "#e2ebf6", fontSize: 17, maxWidth: 595 }}>Our Lake Austin sample pairs public discussions with search data from Austin Rental Boats. See how a question about where to board changes the booking page, the confirmation email and the campaign.</p>
+              <ReportDownload light />
+              <Link href={reportPath} style={{ display: "inline-block", marginTop: 18, fontWeight: 700, color: "#a6cbff", textDecoration: "underline", textUnderlineOffset: 4 }}>Preview the Lake Austin report</Link>
+              <div style={{ borderTop: "1px solid #40536b", marginTop: 28, paddingTop: 22, maxWidth: 625 }}>
+                <h3 style={{ color: "#fff", margin: 0, fontSize: 18, fontWeight: 800 }}>How we research your city</h3>
+                <p style={{ marginTop: 8, color: "#cad8e9", fontSize: 15 }}>Depending on the project, we use Brandwatch for social listening and Tubular to compare videos and creators. AI helps us group recurring questions. Our team reads the posts and compares them with your owned data, including search queries, surveys and bookings.</p>
               </div>
             </div>
-            <div style={{ background: "#fff", color: INK, borderRadius: 14, padding: "clamp(22px,3vw,32px)", boxShadow: "0 30px 60px rgba(0,0,0,.35)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: SUB }}><span>Conversation report</span><span>City Activations</span></div>
-              <div style={{ marginTop: 18, fontWeight: 800, fontSize: 24, lineHeight: 1.15, letterSpacing: "-0.02em" }}>What the report covers</div>
-              <div style={{ marginTop: 14 }}>
-                {REPORT.map(([t, d], i) => (
-                  <div key={t} style={{ display: "flex", gap: 12, padding: "12px 0", borderTop: `1px solid ${LINE}`, borderBottom: i === REPORT.length - 1 ? `1px solid ${LINE}` : undefined }}>
-                    <span style={{ fontWeight: 800, color: ACCENT, width: 22, flex: "0 0 22px" }}>{String(i + 1).padStart(2, "0")}</span>
-                    <span><strong>{t}</strong><br /><span style={{ color: BODY, fontSize: 15 }}>{d}</span></span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Link href={reportPath} style={{ display: "block", width: "min(100%, 334px)", margin: "0 auto", boxShadow: "0 18px 54px #040e1a99", border: "1px solid #526378", borderRadius: 8, overflow: "hidden" }}>
+              <Image src={reportCover} width={812} height={1050} sizes="(max-width: 380px) 86vw, 334px" alt="Preview the Lake Austin conversation report, December 2026" style={{ display: "block", width: "100%", height: "auto" }} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* EXAMPLE STUDIES */}
       <section style={{ background: SOFT }}>
         <div style={WRAP}>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
-            <div><div style={EYEBROW}>Example studies</div><h2 style={H2}>See what you get.</h2></div>
-            <p style={{ margin: 0, maxWidth: 440, color: BODY }}>Written for hypothetical sites, so you can see the structure and depth of our reports before you engage us.</p>
-          </div>
-          <div className="g3" style={{ marginTop: 40, gap: "32px 24px" }}>
-            {COVERS.map(c => {
-              const meta = (<>
-                <h3 style={{ margin: "18px 0 0", fontSize: 19, fontWeight: 700, color: INK }}>{c.h}</h3>
-                <p style={{ margin: "4px 0 0", color: BODY, fontSize: 15 }}>{c.d}</p>
-                <div style={{ marginTop: 10, fontWeight: 700, fontSize: 15, color: c.href ? ACCENT : SUB }}>{c.href ? "Read the sample →" : "Coming soon"}</div>
-              </>);
-              return c.href
-                ? <Link key={c.title} href={c.href} style={{ color: INK }}><Cover c={c} />{meta}</Link>
-                : <div key={c.title}><Cover c={c} />{meta}</div>;
-            })}
+          <div style={EYEBROW}>More examples</div>
+          <h2 style={H2}>From site selection to promotion.</h2>
+          <div className="g2" style={{ marginTop: 28 }}>
+            {[
+              ["/consulting/sample-feasibility-study", "Sample feasibility study", "Review the costs, site constraints and operating plan for a hypothetical municipal lake."],
+              ["/destination-marketing", "Destination marketing examples", "See how local merchants, an Instagram giveaway and a TV partner helped promote events in Lynchburg, Austin and Roanoke."],
+            ].map(([href, title, copy]) => (
+              <Link key={href} href={href} style={{ display: "block", background: "#fff", border: "1px solid #dae2eb", padding: 24, borderRadius: 16 }}>
+                <h3 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: "#1559ae" }}>{title} <span aria-hidden="true">→</span></h3>
+                <p style={{ marginTop: 8 }}>{copy}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

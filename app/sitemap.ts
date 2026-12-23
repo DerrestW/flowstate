@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 
-const SITE = "https://cityactivations.com";
+import { SITE } from "@/lib/siteMetadata";
 
 // Public pages only — /admin and /api are excluded (see robots.ts)
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/lake-austin-lights", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/destination-marketing", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/consulting", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/consulting/lake-austin-conversation-report", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/consulting/sample-feasibility-study", priority: 0.7, changeFrequency: "monthly" },
   { path: "/live", priority: 0.8, changeFrequency: "weekly" },
   { path: "/events/urban-slide", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services", priority: 0.7, changeFrequency: "monthly" },

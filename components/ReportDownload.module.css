@@ -1,0 +1,25 @@
+.dark, .light {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #0d2036;
+  color: white;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 48px;
+  font-weight: 800;
+  padding: 13px 20px;
+  border-radius: 40px;
+}
+.light .download { background: white; color: #0d2036; }
+.download:hover { background: #165fb9; color: white; }
+.download:focus-visible { outline: 3px solid #ff7f50; outline-offset: 4px; }
+.detail { color: #4a5767; font-size: 14px; }
+.light .detail { color: #d2deec; }

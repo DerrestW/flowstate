@@ -1,9 +1,10 @@
+import { SITE } from "@/lib/siteMetadata";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }],
-    sitemap: "https://cityactivations.com/sitemap.xml",
-    host: "https://cityactivations.com",
+    sitemap: SITE + "/sitemap.xml",
+    host: SITE,
   };
 }
