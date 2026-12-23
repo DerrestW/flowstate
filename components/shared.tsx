@@ -334,3 +334,9 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
     </form>
   );
 }
+
+// Visible placeholder for content that still needs real information.
+export function Needs({ children, block=false }: { children: React.ReactNode; block?: boolean }) {
+  const st: React.CSSProperties = { display: block ? "block" : "inline-block", padding: block ? "10px 14px" : "2px 8px", borderRadius: 8, border: "1px dashed #D4A017", background: "#FFF8E1", color: "#7A5A00", fontSize: block ? 15 : "0.9em", fontWeight: 600, lineHeight: 1.5 };
+  return <span style={st}>Needs info: {children}</span>;
+}

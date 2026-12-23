@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SiteNav, SiteFooter, EventInquiryForm } from "@/components/shared";
+import { SiteNav, SiteFooter, EventInquiryForm, Needs } from "@/components/shared";
 
 export const metadata: Metadata = {
   title: "Waterfront & Activation Consulting — City Activations",
@@ -202,6 +202,7 @@ export default function ConsultingPage() {
               <div style={{ marginTop: 16, fontSize: 13, fontWeight: 700, color: SUB }}>{e.place}</div>
               <h3 style={{ margin: "4px 0 0", fontSize: 20, fontWeight: 700, color: INK }}>{e.t}</h3>
               <p style={{ margin: "6px 0 0", color: BODY, fontSize: 15 }}>{e.d}</p>
+              <div style={{ marginTop: 8 }}><Needs>your role and a verified result</Needs></div>
             </div>
           ))}
         </div>

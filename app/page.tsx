@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SiteNav, SiteFooter, EventInquiryForm } from "@/components/shared";
+import { SiteNav, SiteFooter, EventInquiryForm, Needs } from "@/components/shared";
 
 const INK = "#0F1B2D", BODY = "#4A5767", SUB = "#5B6878", ACCENT = "#1D6FE0", LINE = "#E3E8EE", SOFT = "#F4F6F8";
 
@@ -36,14 +36,16 @@ const STEPS = [
 ];
 
 const PROCUREMENT = [
-  ["Insurance", "certificates of insurance on request"],
-  ["Vendor paperwork", "W-9 and vendor registration on request"],
+  ["Insurance", "NEEDS:general liability coverage amount; certificates on request"],
+  ["Vendor paperwork", "NEEDS:state vendor ID and certifications; W-9 on request"],
   ["Safety", "a written event safety and emergency plan for every engagement"],
   ["Permitting", "street closures, traffic control and health permits coordinated"],
   ["References", "public-sector references on request"],
 ];
 
-const FAQ = [
+const FAQ: [string, string][] = [
+  ["How is pricing structured?", "NEEDS:how you price (flat fee, revenue share, or city-funded with ticket and sponsor offsets)"],
+  ["How far ahead should we book?", "NEEDS:typical lead time for a street event and for a consulting study"],
   ["Do you handle permits and street closures?", "Yes. We coordinate permits, traffic control and city departments as part of every event scope."],
   ["Do you work outside Texas?", "Yes. We have produced events outside Texas, including in Hampton, Virginia."],
   ["What does the post-event report include?", "Attendance, ticket and sponsor sales, incidents and attendee feedback, in a format you can share with council or your board."],
@@ -88,6 +90,14 @@ export default function Home() {
               <Link href="#capabilities" style={{ color: "#fff", padding: "14px 24px", borderRadius: 999, border: "1px solid rgba(255,255,255,.5)", fontWeight: 700 }}>For procurement teams</Link>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* TRUSTED BY */}
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "32px clamp(20px,4vw,40px) 0", boxSizing: "border-box", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "14px 40px" }}>
+        <div style={{ fontSize: 13, fontWeight: 600, color: SUB }}>Trusted by public-sector and community partners</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          {[1, 2, 3, 4, 5].map(n => <Needs key={n}>client name/logo {n}</Needs>)}
         </div>
       </div>
 
@@ -189,8 +199,24 @@ export default function Home() {
               <div style={{ marginTop: 16, fontSize: 13, fontWeight: 700, color: SUB }}>{c.place}</div>
               <h3 style={{ margin: "4px 0 0", fontSize: 21, fontWeight: 700, color: INK }}>{c.t}</h3>
               <p style={{ margin: "6px 0 0", color: BODY, fontSize: 15 }}>{c.d}</p>
+              <div style={{ marginTop: 8 }}><Needs>verified result (attendance, revenue or impact)</Needs></div>
             </div>
           ))}
+        </div>
+
+        {/* TESTIMONIALS */}
+        <div style={{ marginTop: "clamp(56px,7vw,88px)" }}>
+          <div style={EYEBROW}>What partners say</div>
+          <h2 style={{ ...H2, fontSize: "clamp(26px,3.2vw,36px)" }}>In their words.</h2>
+          <div className="g3" style={{ marginTop: 28 }}>
+            {[1, 2, 3].map(n => (
+              <figure key={n} style={{ margin: 0, background: SOFT, borderRadius: 18, padding: 26 }}>
+                <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M0 22V12C0 5 4 1 11 0v5c-3 1-5 3-5 7h5v10zm17 0V12c0-7 4-11 11-12v5c-3 1-5 3-5 7h5v10z" fill="#C9D2DC"/></svg>
+                <blockquote style={{ margin: "14px 0 0" }}><Needs block>approved quote from partner {n}</Needs></blockquote>
+                <figcaption style={{ marginTop: 14, fontSize: 14, color: SUB }}><Needs>name, title, organization</Needs></figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -201,18 +227,35 @@ export default function Home() {
             <div style={EYEBROW}>Our story</div>
             <h2 style={H2}>We started by running the events ourselves.</h2>
             <p style={{ margin: "16px 0 0", color: BODY, fontSize: 17 }}>Derrest Williams and Shawn Smith founded the company in Houston in 2016. Years of building, permitting and staffing our own events taught us what it takes to make public space work.</p>
+            <div style={{ marginTop: 12 }}><Needs block>how it started: your first event, why you built it, what you learned</Needs></div>
             <p style={{ margin: "12px 0 0", color: BODY, fontSize: 17 }}>Today we bring that experience to cities, parks departments and DMOs as a partner, from the first idea to the post-event report.</p>
             <div style={{ marginTop: 28, borderLeft: "2px solid #DCE2E9", paddingLeft: 22, display: "flex", flexDirection: "column", gap: 18 }}>
-              {[["2016", "Founded in Houston, Texas", true], ["Events", "Street waterslides, color runs and mud runs in cities including Hampton, Virginia", false], ["Waterfront", "Donut boat rentals and holiday light shows on Lake Austin", false], ["Today", "Events, waterfront programs, consulting and DMO marketing", false]].map(([k, v, filled]) => (
+              {[["2016", "Founded in Houston, Texas", true], ["YEAR", "Street waterslides, color runs and mud runs in cities including Hampton, Virginia", false], ["YEAR", "Donut boat rentals and holiday light shows on Lake Austin", false], ["Today", "Events, waterfront programs, consulting and DMO marketing", false]].map(([k, v, filled]) => (
                 <div key={k as string} style={{ position: "relative" }}>
                   <span style={{ position: "absolute", left: -29, top: 6, width: 12, height: 12, borderRadius: "50%", background: filled ? ACCENT : "#fff", border: `2px solid ${ACCENT}`, boxSizing: "border-box" }} />
-                  <div style={{ fontSize: 14, fontWeight: 800, color: ACCENT }}>{k}</div>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: ACCENT }}>{k === "YEAR" ? <Needs>year</Needs> : k}</div>
                   <div style={{ fontWeight: 600, color: INK }}>{v}</div>
                 </div>
               ))}
             </div>
           </div>
           <div style={{ borderRadius: 18, overflow: "hidden" }}><img src="/img-donut-boat-hut.png" alt="Our donut boat and paddleboard rental station on Lake Austin" loading="lazy" style={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} /></div>
+        </div>
+      </section>
+
+      {/* TEAM */}
+      <section id="team" style={{ ...WRAP, paddingTop: 0 }}>
+        <div style={EYEBROW}>Our team</div>
+        <h2 style={H2}>The people you&apos;ll work with.</h2>
+        <div className="g3" style={{ marginTop: 32, gap: "28px 24px" }}>
+          {[["Derrest Williams", "Co-founder"], ["Shawn Smith", "Co-founder"], ["Boat partner", ""]].map(([n, r]) => (
+            <div key={n}>
+              <div style={{ width: "100%", aspectRatio: "4 / 5", borderRadius: 18, background: "#FFF8E1", border: "1px dashed #D4A017", display: "flex", alignItems: "center", justifyContent: "center", padding: 16, boxSizing: "border-box", textAlign: "center", color: "#7A5A00", fontWeight: 600 }}>Needs info: photo on site</div>
+              <h3 style={{ margin: "16px 0 0", fontSize: 20, fontWeight: 700, color: INK }}>{n === "Boat partner" ? <Needs>boat partner name</Needs> : n}</h3>
+              <div style={{ fontSize: 14, fontWeight: 600, color: SUB, marginTop: 2 }}>{r || <Needs>title</Needs>}</div>
+              <div style={{ marginTop: 8 }}><Needs>2–3 sentence bio</Needs></div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -239,11 +282,14 @@ export default function Home() {
           <div style={EYEBROW}>For procurement teams</div>
           <h2 style={H2}>Built for public-sector buying.</h2>
           <p style={{ margin: "16px 0 0", color: BODY, fontSize: 17, maxWidth: 460 }}>What your purchasing office will ask for, ready before the first call.</p>
-          <Link href="#contact" style={{ display: "inline-block", marginTop: 24, background: INK, color: "#fff", padding: "15px 24px", borderRadius: 999, fontWeight: 700 }}>Request our capabilities statement</Link>
+          <div style={{ marginTop: 24, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+            <Link href="#contact" style={{ display: "inline-block", background: INK, color: "#fff", padding: "15px 24px", borderRadius: 999, fontWeight: 700 }}>Request our capabilities statement</Link>
+            <Needs>capabilities statement PDF</Needs>
+          </div>
         </div>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
           {PROCUREMENT.map(([b, r], i) => (
-            <div key={b} style={{ display: "flex", gap: 14, padding: "16px 0", borderTop: `1px solid ${LINE}`, borderBottom: i === PROCUREMENT.length - 1 ? `1px solid ${LINE}` : undefined }}><Check /><span><strong style={{ color: INK }}>{b}:</strong> {r}</span></div>
+            <div key={b} style={{ display: "flex", gap: 14, padding: "16px 0", borderTop: `1px solid ${LINE}`, borderBottom: i === PROCUREMENT.length - 1 ? `1px solid ${LINE}` : undefined }}><Check /><span><strong style={{ color: INK }}>{b}:</strong> {r.startsWith("NEEDS:") ? <><Needs>{r.slice(6).split(";")[0]}</Needs>{";" + r.split(";")[1]}</> : r}</span></div>
           ))}
         </div>
       </section>
@@ -255,7 +301,7 @@ export default function Home() {
           {FAQ.map(([q, a], i) => (
             <details key={q} style={{ borderTop: `1px solid ${LINE}`, borderBottom: i === FAQ.length - 1 ? `1px solid ${LINE}` : undefined, padding: "20px 4px" }}>
               <summary style={{ display: "flex", justifyContent: "space-between", gap: 16, fontWeight: 700, fontSize: 17, color: INK }}>{q}<span className="pl" aria-hidden="true" style={{ fontSize: 22, lineHeight: 1, transition: "transform .2s" }}>+</span></summary>
-              <p style={{ margin: "12px 0 0", color: BODY }}>{a}</p>
+              <p style={{ margin: "12px 0 0", color: BODY }}>{a.startsWith("NEEDS:") ? <Needs>{a.slice(6)}</Needs> : a}</p>
             </details>
           ))}
         </div>
