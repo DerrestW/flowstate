@@ -13,6 +13,25 @@ type StaticFallback = {
   example?: { result: string; context: string };
 };
 
+// The catalog still contains the original starter copy and gallery for these
+// pages. Ignore only those values so new catalog edits still take precedence.
+const retiredDefaults: Record<string, { images: string[]; copy: string[] }> = {
+  "urban-slide": {
+    images: ["/img-urban-slide.png", "/img-urban-slide-splash.png"],
+    copy: [
+      "1,000 feet of pure summer",
+      "Our flagship activation. A 1,000-foot modular water slide that shuts down streets and opens up cities. The most-photographed day of the summer — fully managed from permits to teardown.",
+    ],
+  },
+  "color-run": {
+    images: ["/img-color-run-1.png", "/img-color-run-2.png"],
+    copy: [
+      "5K color powder runs that turn your city into a living rainbow. Family-friendly, photogenic, and a social media magnet.",
+      "5K color powder runs that turn your city into a living rainbow. Family-friendly, photogenic, and a social media magnet that drives thousands.",
+    ],
+  },
+};
+
 export default function ActivationPageDynamic(fallback: StaticFallback) {
   const [data, setData] = useState(fallback);
   const [activeImg, setActiveImg] = useState(0);
@@ -24,6 +43,12 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
       .then(r => r.json())
       .then(exp => {
         if (!exp || !exp.title) return;
+        const retired = retiredDefaults[fallback.slug];
+        const currentPhoto = (photo: unknown): photo is string =>
+          typeof photo === "string" && !!photo.trim() && !retired?.images.includes(photo.trim());
+        const currentText = (copy?: string) => copy && !retired?.copy.includes(copy.trim()) ? copy : undefined;
+        const gallery: string[] = Array.isArray(exp.gallery_images) ? exp.gallery_images.filter(currentPhoto) : [];
+        const hero = currentPhoto(exp.hero_image) ? exp.hero_image : gallery[0];
         setData(prev => {
           // Extract YouTube video ID from URL
           let videoId = prev.videoId;
@@ -34,13 +59,11 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
           return ({
           ...prev,
           videoId,
-          // Only override if DB has a real value (not empty string)
           title: exp.title || prev.title,
-          tagline: exp.tagline || prev.tagline,
-          about: exp.long_description || exp.description || prev.about,
-          // Always use DB hero_image if set, fall back to gallery[0], then fallback prop
-          heroImg: exp.hero_image || (exp.gallery_images?.[0]) || prev.heroImg,
-          galleryImgs: (exp.gallery_images && exp.gallery_images.length > 0) ? exp.gallery_images : (exp.hero_image ? [exp.hero_image] : prev.galleryImgs),
+          tagline: currentText(exp.tagline) || prev.tagline,
+          about: currentText(exp.long_description || exp.description) || prev.about,
+          heroImg: hero || prev.heroImg,
+          galleryImgs: gallery.length ? gallery : hero ? [hero] : prev.galleryImgs,
           capacity: (exp.capacity_min && exp.capacity_max)
             ? `${Number(exp.capacity_min).toLocaleString()}–${Number(exp.capacity_max).toLocaleString()} people`
             : prev.capacity,
@@ -98,7 +121,7 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
           {/* Left */}
           <div>
             <div style={{ position:"relative", borderRadius:18, overflow:"hidden", height:"clamp(260px,45vw,440px)", marginBottom:"0.75rem" }}>
-              <img src={allImgs[activeImg]} alt={data.title} style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
+              <img src={allImgs[activeImg] || allImgs[0]} alt={data.title} style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
               <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(17,24,39,0.6) 0%, transparent 60%)" }}/>
               {data.videoId && (
                 <button onClick={()=>setVideoOpen(true)} style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:60, height:60, borderRadius:"50%", background:"rgba(255,255,255,0.15)", border:"2px solid rgba(255,255,255,0.5)", backdropFilter:"blur(8px)", cursor:"pointer", fontSize:20, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center" }}>▶</button>
@@ -106,11 +129,11 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
               <span style={{ position:"absolute", bottom:16, left:16, fontSize:12, fontWeight:700, padding:"5px 12px", borderRadius:999, color:"#0F1B2D", background:"rgba(255,255,255,0.92)", textTransform:"capitalize" }}>{data.cat.toLowerCase()}</span>
             </div>
             {allImgs.length > 1 && (
-              <div style={{ display:"flex", gap:8, marginBottom:"2.5rem" }}>
+              <div style={{ display:"flex", flexWrap:"wrap", gap:8, marginBottom:"2.5rem" }}>
                 {allImgs.map((img,i) => (
-                  <div key={i} onClick={()=>setActiveImg(i)} style={{ width:80, height:60, borderRadius:8, overflow:"hidden", cursor:"pointer", border:`2px solid ${activeImg===i?BLUE:"transparent"}`, transition:"border-color 0.15s", flexShrink:0 }}>
+                  <button key={i} type="button" aria-label={`Show photo ${i+1} of ${allImgs.length}`} aria-pressed={activeImg===i} onClick={()=>setActiveImg(i)} style={{ width:80, height:60, borderRadius:8, overflow:"hidden", cursor:"pointer", border:`2px solid ${activeImg===i?BLUE:"transparent"}`, transition:"border-color 0.15s", flexShrink:0 }}>
                     <img src={img} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
