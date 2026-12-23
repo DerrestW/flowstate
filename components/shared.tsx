@@ -72,7 +72,12 @@ const NAV_ITEMS = [
     {label:"Paddle Boards",href:"/permanent/paddle-boards"},
   ]},
   { label:"Live Now", href:"/live" },
+  { label:"Consulting", href:"/consulting", children:[
+    { label:"Consulting Services", href:"/consulting" },
+    { label:"Sample Feasibility Study", href:"/consulting/sample-feasibility-study" },
+  ]},
   { label:"Services", href:"/services", children:[
+    { label:"Ticketing (Townfetti)", href:"https://townfetti.com" },
     { label:"Event Operations", href:"/services#event-operations" },
     { label:"Destination Marketing", href:"/services#destination-marketing" },
     { label:"Media Buying", href:"/services#media-buying" },
@@ -176,7 +181,7 @@ export function SiteFooter() {
           {[
             { title:"Events", links:[["Urban Slide","/events/urban-slide"],["Mud Runs","/events/mud-runs"],["Color Runs","/events/color-runs"],["5K / Marathons","/events/5k-marathons"],["Conventions","/events/conventions"]] },
             { title:"Seasonal & Permanent", links:[["Light Shows","/seasonal/light-shows"],["Crawfish Festival","/seasonal/crawfish-festival"],["Boat Rentals","/permanent/boat-rentals"],["Donut Boats","/permanent/donut-boat-rentals"],["Live Now","/live"]] },
-            { title:"Services", links:[["Event Operations","/services#event-operations"],["Destination Marketing","/services#destination-marketing"],["Media Buying","/services#media-buying"],["Contact","/#contact"],["Admin Login","/admin"]] },
+            { title:"Services", links:[["Consulting","/consulting"],["Ticketing (Townfetti)","https://townfetti.com"],["Event Operations","/services#event-operations"],["Destination Marketing","/services#destination-marketing"],["Media Buying","/services#media-buying"],["Contact","/#contact"],["Admin Login","/admin"]] },
           ].map(col => (
             <div key={col.title}>
               <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", color:DIM, marginBottom:"1rem" }}>{col.title}</div>
@@ -187,7 +192,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div style={{ borderTop:"0.5px solid rgba(226,232,240,0.06)", paddingTop:"1.25rem", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:8 }}>
-          <div style={{ fontSize:12, color:DIM }}>© 2025 FlowState Experiences LLC · Houston, TX · Since 2016</div>
+          <div style={{ fontSize:12, color:DIM }}>© {new Date().getFullYear()} FlowState Experiences LLC · Houston, TX · Since 2016</div>
           <div style={{ fontSize:12, color:DIM }}>info@flowstateexperiences.com</div>
         </div>
       </div>
@@ -212,7 +217,7 @@ export function SectionHeading({ children, light=false }: { children: React.Reac
 }
 
 const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
-const INTEREST_OPTIONS = ["Urban Slide","Mud Run","Color Run","5K/Marathon","Triathlon","Convention","Trade Show","Crawfish Festival","Light Show","Movies on Lake","Donut Boat","Boat Rentals","Paddle Boards","Fundraiser","Street Closure","Ticketing","Staffing","Marketing"];
+const INTEREST_OPTIONS = ["Consulting","Feasibility Study","Urban Slide","Mud Run","Color Run","5K/Marathon","Triathlon","Convention","Trade Show","Crawfish Festival","Light Show","Movies on Lake","Donut Boat","Boat Rentals","Paddle Boards","Fundraiser","Street Closure","Ticketing","Staffing","Marketing"];
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
