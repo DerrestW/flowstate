@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { denverRun } from "@/lib/events/graffitiRun";
+import RecapLinks from "@/components/RecapLinks";
 
 const slide = {
   name: "The Urban Slide",
@@ -29,15 +30,14 @@ const lights = {
 
 const run = {
   name: "The Graffiti Run",
-  link: "https://uh.edu/class/hhp/_docs/newsletters-pdf/2013_spring_HHPToday.pdf#page=4",
-  action: "Read the Houston recap (PDF)",
+  recap: "houston" as const,
   place: "Denver, CO · Houston, TX",
   caption: "The Graffiti Run · Color celebration",
   photo: "/field/graffiti-run.jpg",
   alt: "Graffiti Run participants celebrate together covered in bright powder",
   story: denverRun.context,
   result: denverRun.result,
-  detail: "In 2012, the University of Houston reported 4,000+ participants at its campus run and a donation to its undergraduate scholarship fund.",
+  detail: <>The <a href="https://www.uh.edu/class/hhp/_docs/newsletters-pdf/2013_spring_hhptoday.pdf#page=4" aria-label="University of Houston, HHP Today, page 4 (PDF)" style={{ color: "#1558a9", textDecoration: "underline", textUnderlineOffset: 3 }}>University of Houston</a> reported 4,000+ participants at the 2012 campus run and a donation to its undergraduate scholarship fund.</>,
 };
 
 const boats = {
@@ -84,7 +84,9 @@ export default function ProjectExamples({ planning = false }: { planning?: boole
             <strong style={{ fontSize: 18, color: "#1759B3", lineHeight: 1.3 }}>{project.result}</strong>
             <p style={{ margin: "4px 0 0", fontSize: 14 }}>{project.detail}</p>
           </div>
-          <a style={{ display: "inline-block", fontWeight: 700, color: "#1759B3", fontSize: 14, marginTop: 14, textDecoration: "underline", textUnderlineOffset: 4 }} href={project.link}>{project.action}<svg aria-hidden="true" style={{ marginLeft: 5 }} width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10l8-8M3 2h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+          {"recap" in project ? <RecapLinks city={project.recap} /> : (
+            <a style={{ display: "inline-block", fontWeight: 700, color: "#1759B3", fontSize: 14, marginTop: 14, textDecoration: "underline", textUnderlineOffset: 4 }} href={project.link}>{project.action}<svg aria-hidden="true" style={{ marginLeft: 5 }} width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10l8-8M3 2h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
+          )}
         </article>
       ))}
     </div>

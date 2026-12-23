@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Cover } from "@/components/Cover";
+import RecapLinks from "@/components/RecapLinks";
 import { SiteNav, SiteFooter } from "@/components/shared";
 import { siteMetadata } from "@/lib/siteMetadata";
 import { reportPath } from "@/lib/conversationReport";
@@ -44,11 +45,8 @@ export default function DestinationMarketing() {
             <div className={styles.copy}>
               <p>United Way of Central Virginia brought The Urban Slide to Church Street for Hill City Slide. We worked with event coordinator Tabitha Abbott on a branded promo video and delivered a second cut her team could update with its own text.</p>
               <p>We also helped refine the ticket-holder email. Alongside riding tips, guests found a reason to stay downtown. Their wristbands unlocked $5 admission at Super Rad Arcade and 10% off at Marigold Cafe.</p>
-              <p className={styles.fact}><strong>More than 2,000 people came downtown</strong> in 2024, according to Downtown Lynchburg Association, the promotion partner. The slide returned in 2025.</p>
-              <div className={styles.links}>
-                <a href="https://downtownlynchburg.squarespace.com/s/2024-Annual-Report-compressed.pdf#page=5">Read the 2024 recap (PDF)</a>
-                <a href="https://www.liberty.edu/champion/2025/08/30/hill-city-slide-brings-central-virginia-families-together-for-summer-fun/">See the 2025 coverage</a>
-              </div>
+              <p className={styles.fact}><strong>More than 2,000 people came downtown</strong> in 2024, according to the <a href="https://downtownlynchburg.com/files/2024-annual-report.pdf#page=5" aria-label="Downtown Lynchburg Association, 2024 annual report, page 5 (PDF)">Downtown Lynchburg Association</a>, the promotion partner. The slide <a href="https://www.liberty.edu/champion/2025/08/30/hill-city-slide-brings-central-virginia-families-together-for-summer-fun/">returned in 2025</a>.</p>
+              <RecapLinks city="lynchburg" />
             </div>
           </article>
 
