@@ -1,0 +1,107 @@
+.frame {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px clamp(10px, 2vw, 24px) 0;
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 49fr) minmax(0, 51fr);
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 24px);
+  color: #fff;
+  background: #0d2036;
+}
+
+.copy {
+  align-self: center;
+  padding: clamp(32px, 4.4vw, 56px) clamp(26px, 3.8vw, 50px);
+}
+
+.copy h1 {
+  color: #fff;
+  font-size: clamp(39px, 4.5vw, 58px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+
+.copy > p {
+  margin-top: 16px;
+  max-width: 40ch;
+  color: #edf3fa;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.photo {
+  position: relative;
+  min-height: clamp(314px, 32vw, 408px);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 52% center;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-size: 15px;
+}
+
+.actions a:first-child {
+  background: white;
+  color: #0d2036;
+  padding: 12px 22px;
+  border-radius: 999px;
+}
+
+.actions a + a {
+  color: #fff;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #95aabd;
+}
+
+.actions a:first-child:hover { background: #e8f1fd; }
+.actions a + a:hover { text-decoration-color: #fff; }
+.actions a:focus-visible { outline: 3px solid #ff915d; outline-offset: 4px; }
+
+@media (max-width: 820px) {
+  .frame { padding-top: 74px; }
+  .cover { grid-template-columns: minmax(0, 1fr); }
+  .photo { grid-row: 1; min-height: 0; aspect-ratio: 16 / 9; max-height: 310px; width: 100%; }
+  .copy { padding: clamp(20px, 5.6vw, 32px); }
+  .copy h1 { font-size: clamp(29px, 8.8vw, 46px); }
+  .copy > p { margin-top: 12px; max-width: 50ch; }
+  .actions { gap: 6px 18px; margin-top: 19px; }
+  .actions a { font-size: 14px; }
+  .actions a:first-child { padding: 11px 16px; }
+}
+
+@media (max-width: 365px) {
+  .actions { column-gap: 12px; }
+  .actions a:first-child { padding-inline: 13px; }
+  .actions a + a svg { display: none; }
+}
+@media (max-width: 349px) {
+  .actions { column-gap: 10px; }
+  .actions a { font-size: 13px; }
+  .actions a:first-child { padding-inline: 10px; }
+}

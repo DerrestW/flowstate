@@ -10,6 +10,7 @@ type StaticFallback = {
   duration?: string; pricing?: string; parentHref: string;
   parentLabel: string; stats?: { value: string; label: string }[];
   slug: string;
+  example?: { result: string; context: string };
 };
 
 export default function ActivationPageDynamic(fallback: StaticFallback) {
@@ -64,10 +65,16 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
       <style>{`
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
         @media(max-width:768px){
-          .act-layout{grid-template-columns:1fr!important}
-          .act-sidebar{position:static!important;margin-top:2rem}
+          .act-layout{grid-template-columns:minmax(0,1fr)!important}
+          .act-sidebar{position:static!important}
           .act-includes{grid-template-columns:1fr!important}
-          .act-stats{grid-template-columns:repeat(3,1fr)!important}
+          .act-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+          .act-stats > div{padding:16px 8px!important}
+        }
+        @media(max-width:420px){
+          .act-stats{grid-template-columns:minmax(0,1fr)!important}
+          .act-stats > div{display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:16px;text-align:left!important;padding:10px 16px!important}
+          .act-stats > div > div:first-child{font-size:24px!important}
         }
       `}</style>
       <SiteNav/>
@@ -87,7 +94,7 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
           <Link href={data.parentHref} style={{ fontSize:14, color:BLUE, fontWeight:600, display:"inline-flex", alignItems:"center", gap:6 }}>← {data.parentLabel}</Link>
         </div>
 
-        <div style={{ maxWidth:1100, margin:"0 auto", padding:"1.5rem 1.5rem 0", display:"grid", gridTemplateColumns:"1fr 360px", gap:"3rem", alignItems:"start" }} className="act-layout">
+        <div style={{ maxWidth:1100, margin:"0 auto", padding:"1.5rem 1.5rem 0", display:"grid", gridTemplateColumns:"minmax(0,1fr) 360px", gap:"3rem", alignItems:"start" }} className="act-layout">
           {/* Left */}
           <div>
             <div style={{ position:"relative", borderRadius:18, overflow:"hidden", height:"clamp(260px,45vw,440px)", marginBottom:"0.75rem" }}>
@@ -109,7 +116,13 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
             )}
 
             <h2 style={{ ...DC, fontSize:28, letterSpacing:"-0.02em", marginBottom:"0.75rem", marginTop:"1.5rem" }}>About this activation</h2>
-            <p style={{ fontSize:17, color:MUTED, lineHeight:1.75, marginBottom:"2.5rem" }}>{data.about}</p>
+            <p style={{ fontSize:17, color:MUTED, lineHeight:1.75, marginBottom:data.example ? "1rem" : "2.5rem" }}>{data.about}</p>
+            {data.example && (
+              <div style={{ borderLeft: "3px solid #1D6FE0", paddingLeft: 16, marginBottom: "2.5rem" }}>
+                <strong style={{ fontSize: 19, lineHeight: 1.35 }}>{data.example.result}</strong>
+                <p style={{ fontSize: 16, color: MUTED, lineHeight: 1.55, marginTop: 6 }}>{data.example.context}</p>
+              </div>
+            )}
 
             <h2 style={{ ...DC, fontSize:24, letterSpacing:"-0.02em", marginBottom:"1rem" }}>What&apos;s included</h2>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))", gap:"0.75rem", marginBottom:"2.5rem" }} className="act-includes">
@@ -124,8 +137,8 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
             {data.stats && data.stats.length > 0 && (
               <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))", gap:"1rem" }} className="act-stats">
                 {data.stats.map(s => (
-                  <div key={s.label} style={{ padding:"1.25rem", background:NAVY_CARD, borderRadius:14, border:`1px solid ${BORDER}`, textAlign:"center" }}>
-                    <div style={{ ...DC, fontSize:32, color:SAND, letterSpacing:"-0.02em" }}>{s.value}</div>
+                  <div key={s.label} style={{ padding:"1.25rem 0.75rem", background:NAVY_CARD, borderRadius:14, border:`1px solid ${BORDER}`, textAlign:"center" }}>
+                    <div style={{ ...DC, fontSize:"clamp(22px,3vw,28px)", color:SAND, letterSpacing:"-0.02em" }}>{s.value}</div>
                     <div style={{ fontSize:13, color:DIM, fontWeight:600, marginTop:2 }}>{s.label}</div>
                   </div>
                 ))}

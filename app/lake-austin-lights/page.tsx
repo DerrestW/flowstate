@@ -1,3 +1,4 @@
+import { Cover } from "@/components/Cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav, SiteFooter, DC, GRAD, BLUE, ORANGE, NAVY, NAVY_MID, NAVY_CARD, SAND, MUTED, DIM } from "@/components/shared";
@@ -52,7 +53,7 @@ const jsonLd = {
   })),
 };
 
-const btn = (bg: string): React.CSSProperties => ({ display:"inline-flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:15, fontWeight:700, padding:"14px 28px", borderRadius:999, background:bg, color:"#fff", fontFamily:"'Manrope',sans-serif", textDecoration:"none" });
+const btn = (bg: string): React.CSSProperties => ({ display:"inline-flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:15, fontWeight:700, padding:"14px 18px", textAlign:"center", borderRadius:999, background:bg, color:"#fff", fontFamily:"'Manrope',sans-serif", textDecoration:"none" });
 const label: React.CSSProperties = { fontSize:14, fontWeight:700, color:DIM, marginBottom:8 };
 
 export default function LakeAustinLightsPage() {
@@ -61,34 +62,33 @@ export default function LakeAustinLightsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <style>{`
         *{box-sizing:border-box;margin:0;padding:0} a{color:inherit}
-        @media(max-width:860px){ .lal-grid{grid-template-columns:1fr!important} .lal-gallery{grid-template-columns:1fr 1fr!important} }
+        .lal-grid > * { min-width: 0; overflow-wrap: anywhere }
+        .lal-gallery img { min-width: 0 }
+        @media(max-width:860px){ .lal-grid{grid-template-columns:minmax(0,1fr)!important} }
       `}</style>
       <SiteNav/>
 
-      {/* Hero */}
-      <header style={{ position:"relative", minHeight:"82vh", display:"flex", alignItems:"flex-end", padding:"8rem 1.5rem 4rem", overflow:"hidden", color:"#fff" }}>
-        <img src={E.heroImage} alt="The illuminated Lake Austin Lights tunnel and boats reflected on Lake Austin" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 35%" }}/>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(10,18,32,0.95) 10%, rgba(10,18,32,0.55) 55%, rgba(10,18,32,0.35))" }}/>
-        <div style={{ position:"relative", maxWidth:1100, margin:"0 auto", width:"100%" }}>
-          <nav aria-label="Breadcrumb" style={{ fontSize:13, color:"#DCE3EC", marginBottom:14 }}>
-            <Link href="/" style={{ textDecoration:"none" }}>Home</Link> / <Link href="/live" style={{ textDecoration:"none" }}>Live</Link> / <span style={{ color:"#fff" }}>{E.name}</span>
-          </nav>
-          <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"6px 14px", borderRadius:999, background:"rgba(255,107,43,0.15)", border:"0.5px solid rgba(255,107,43,0.4)", fontSize:12, fontWeight:700, color:"#FFD2BC", marginBottom:16 }}>
-            🎄 {E.datesLabel} · Austin, TX
-          </div>
-          <h1 style={{ ...DC, color:"#fff", fontSize:"clamp(44px,9vw,104px)", lineHeight:1.08, letterSpacing:"-0.03em" }}>Lake Austin Lights</h1>
-          <p style={{ fontSize:"clamp(16px,2.4vw,20px)", color:"rgba(241,245,249,0.85)", maxWidth:620, margin:"1rem 0 1.75rem", lineHeight:1.6, fontWeight:400 }}>{E.tagline} A 45-minute holiday boat cruise from Hula Hut through floating tunnels of light.</p>
-          <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
-            <a href={E.ticketsUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn("#fff"), color:"#0F1B2D" }}>🎟 Buy Tickets →</a>
-            <a href={E.privateUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn("transparent"), border:"1px solid rgba(255,255,255,0.5)" }}>Book a Private Boat</a>
-          </div>
-          <p style={{ fontSize:14, color:"#FFD2BC", marginTop:14, fontWeight:600 }}>{E.onSale}</p>
-        </div>
-      </header>
+      <Cover
+        title={E.name}
+        description="Take a 45-minute cruise from Hula Hut through floating tunnels of holiday lights."
+        photo={E.heroImage}
+        alt="A tunnel of holiday lights reflected on Lake Austin"
+        intro={
+          <>
+            <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: "#DCE3EC", marginBottom: 14 }}>
+              <Link href="/">Home</Link> / <Link href="/live">Live</Link> / <span aria-current="page">{E.name}</span>
+            </nav>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#FFD2BC", marginBottom: 10 }}>{E.datesLabel} · Austin, TX</div>
+          </>
+        }
+      >
+        <a href={E.ticketsUrl} target="_blank" rel="noopener noreferrer">Buy tickets</a>
+        <a href={E.privateUrl} target="_blank" rel="noopener noreferrer">Book a private boat</a>
+      </Cover>
 
       {/* Details */}
-      <main style={{ padding:"4rem 1.5rem" }}>
-        <div className="lal-grid" style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1.4fr 1fr", gap:"2.5rem" }}>
+      <main style={{ padding:"clamp(36px,6vw,64px) clamp(20px,4vw,24px)" }}>
+        <div className="lal-grid" style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"minmax(0,1.4fr) minmax(0,1fr)", gap:"2.5rem" }}>
           <section>
             <h2 style={{ ...DC, fontSize:36, letterSpacing:"-0.03em", marginBottom:"1rem" }}>The cruise</h2>
             <p style={{ fontSize:16, color:MUTED, lineHeight:1.8, fontWeight:400, marginBottom:"1.75rem" }}>{E.description}</p>
@@ -96,7 +96,7 @@ export default function LakeAustinLightsPage() {
             <ul style={{ listStyle:"none", display:"grid", gap:10, marginBottom:"2rem" }}>
               {E.included.map(i => <li key={i} style={{ display:"flex", gap:10, fontSize:15, color:SAND }}><span style={{ color:BLUE }}>✓</span>{i}</li>)}
             </ul>
-            <div className="lal-gallery" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+            <div className="lal-gallery" style={{ display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:10 }}>
               {E.gallery.map(g => <img key={g.src} src={g.src} alt={g.alt} loading="lazy" style={{ width:"100%", aspectRatio:"4/3", objectFit:"cover", borderRadius:12, display:"block" }}/>)}
             </div>
           </section>

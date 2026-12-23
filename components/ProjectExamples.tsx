@@ -1,12 +1,12 @@
 import Image from "next/image";
+import { denverRun } from "@/lib/events/graffitiRun";
 
 const slide = {
   name: "The Urban Slide",
   link: "https://theurbanslide.com/",
   action: "Read the host testimonials",
-  place: "Fredericksburg, VA",
-  year: "2018",
-  caption: "Urban Slide series · Scott McMichael",
+  place: "Fredericksburg, VA · 2018",
+  caption: "The Urban Slide · Splash pool",
   photo: "/field/urban-slide.jpg",
   alt: "A rider splashes into the landing pool at The Urban Slide",
   story: "Our founders ran SlideFXBG with the city through Kodiak Events. The city sold out its public tickets for two-hour sessions with unlimited rides.",
@@ -18,8 +18,7 @@ const lights = {
   name: "Lake Austin Lights",
   link: "https://lakeaustinlights.com/",
   action: "Explore the cruise",
-  place: "Austin, TX",
-  year: "2024",
+  place: "Austin, TX · 2024",
   caption: "Lake Austin Lights · 2025 season",
   photo: "/events/lake-austin-lights/hero.jpg",
   alt: "A floating tunnel of colored lights reflected on Lake Austin",
@@ -31,23 +30,21 @@ const lights = {
 const run = {
   name: "The Graffiti Run",
   link: "https://uh.edu/class/hhp/_docs/newsletters-pdf/2013_spring_HHPToday.pdf#page=4",
-  action: "Read the university recap (PDF)",
-  place: "Houston, TX",
-  year: "2012",
-  caption: "Graffiti Run series · Scott McMichael",
+  action: "Read the Houston recap (PDF)",
+  place: "Denver, CO · Houston, TX",
+  caption: "The Graffiti Run · Color celebration",
   photo: "/field/graffiti-run.jpg",
   alt: "Graffiti Run participants celebrate together covered in bright powder",
-  story: "Our team brought a 5K to the University of Houston. Color stations along the campus route gave students, staff and neighbors a reason to run together.",
-  result: "4,000+ participants",
-  detail: "The university reported the turnout and a donation from the run to its undergraduate scholarship fund.",
+  story: denverRun.context,
+  result: denverRun.result,
+  detail: "In 2012, the University of Houston reported 4,000+ participants at its campus run and a donation to its undergraduate scholarship fund.",
 };
 
 const boats = {
   name: "Donut boats at Mozart’s",
   link: "https://austinrentalboats.com/donut-boat-rentals/",
   action: "See how the rentals work",
-  place: "Austin, TX",
-  year: "Lake Austin",
+  place: "Austin, TX · Lake Austin",
   caption: "Mozart’s Coffee Roasters · Waterfront view",
   photo: "/field/mozarts-lights.jpg",
   alt: "The waterfront at Mozart’s Coffee Roasters illuminated for the holidays",
@@ -80,14 +77,14 @@ export default function ProjectExamples({ planning = false }: { planning?: boole
             <Image src={project.photo} alt={project.alt} fill sizes="(max-width: 760px) 94vw, (max-width: 1280px) 31vw, 384px" style={{ objectFit: "cover" }} />
           </div>
           <div style={{ marginTop: 6, fontSize: 12, color: "#5B6878" }}>{project.caption}</div>
-          <div style={{ marginTop: 15, fontSize: 13, fontWeight: 700, color: "#1759B3" }}>{project.place} · {project.year}</div>
+          <div style={{ marginTop: 15, fontSize: 13, fontWeight: 700, color: "#1759B3" }}>{project.place}</div>
           <h3 style={{ margin: "4px 0 0", fontSize: 22, fontWeight: 800, letterSpacing: "-0.02em" }}>{project.name}</h3>
           <p style={{ margin: "6px 0 18px", fontSize: 15 }}>{project.story}</p>
           <div style={{ marginTop: "auto", borderTop: "1px solid #D6E0EC", paddingTop: 14 }}>
             <strong style={{ fontSize: 18, color: "#1759B3", lineHeight: 1.3 }}>{project.result}</strong>
             <p style={{ margin: "4px 0 0", fontSize: 14 }}>{project.detail}</p>
           </div>
-          <a style={{ display: "inline-block", fontWeight: 700, color: "#1759B3", fontSize: 14, marginTop: 14, textDecoration: "underline", textUnderlineOffset: 4 }} href={project.link}>{project.action}<span aria-hidden="true"> ↗</span></a>
+          <a style={{ display: "inline-block", fontWeight: 700, color: "#1759B3", fontSize: 14, marginTop: 14, textDecoration: "underline", textUnderlineOffset: 4 }} href={project.link}>{project.action}<svg aria-hidden="true" style={{ marginLeft: 5 }} width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10l8-8M3 2h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></a>
         </article>
       ))}
     </div>

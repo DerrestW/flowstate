@@ -165,7 +165,7 @@ export function SiteFooter() {
       <div style={{ maxWidth:1280, margin:"0 auto", padding:"48px clamp(20px,4vw,40px) 24px", display:"flex", flexWrap:"wrap", gap:32 }}>
         <div style={{ flex:"2 1 280px", minWidth:0 }}>
           <NavLogo/>
-          <p style={{ fontSize:15, color:DIM, lineHeight:1.65, marginTop:"0.9rem", maxWidth:320 }}>Events, waterfront programs and planning for public spaces. Based in Houston, Texas, since 2016.</p>
+          <p style={{ fontSize:15, color:DIM, lineHeight:1.65, marginTop:"0.9rem", maxWidth:320 }}>Events, waterfront programs and planning for public spaces. Founded in Houston, Texas, in 2012.</p>
         </div>
         {cols.map(col => (
           <div key={col.title} style={{ flex:"1 1 160px", minWidth:0, display:"flex", flexDirection:"column", gap:8, fontSize:15 }}>

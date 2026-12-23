@@ -1,3 +1,4 @@
+import { denverRun } from "@/lib/events/graffitiRun";
 import ActivationPageDynamic from "@/components/ActivationPageDynamic";
 
 export default function Page() {
@@ -7,11 +8,12 @@ export default function Page() {
     cat="EVENT"
     catColor="#BE185D"
     tagline="Every finish line is a canvas"
-    heroImg="/img-color-run-1.png"
-    galleryImgs={["/img-color-run-1.png", "/img-color-run-2.png"]}
+    heroImg="/field/graffiti-run.jpg"
+    galleryImgs={["/field/graffiti-run.jpg", "/field/race-start.jpg"]}
     videoId="v0I80eACoj8"
 
-    about="5K color powder runs that turn your city into a living rainbow. Family-friendly, photogenic, and a social media magnet that drives thousands."
+    about="We plan the 5K route, set up color stations and manage the start, finish and cleanup with your team."
+    example={denverRun}
     includes={[
       "Color powder stations",
       "Start and finish gates",

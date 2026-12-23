@@ -6,11 +6,11 @@ export default function Page() {
     title="Urban Slide"
     cat="EVENT"
     catColor="#1D6FE0"
-    tagline="1,000 feet of pure summer"
-    heroImg="/img-urban-slide.png"
-    galleryImgs={["/img-urban-slide.png", "/img-urban-slide-splash.png"]}
-  videoId="yxdALAzbnqc"
-    about="Our flagship activation. A 1,000-foot modular water slide that shuts down streets and opens up cities. The most-photographed day of the summer — fully managed from permits to teardown."
+    tagline="A waterslide through downtown"
+    heroImg="/email/slide-aerial.jpg"
+    galleryImgs={["/email/slide-aerial.jpg", "/email/slide-arches.jpg", "/email/slide-rider.jpg"]}
+    videoId="yxdALAzbnqc"
+    about="We fit a modular waterslide to your street and work with your city on closures, timed entry and cleanup."
     includes={[
       "Full permitting support",
       "Traffic control planning",
@@ -26,10 +26,10 @@ export default function Page() {
     pricing="Custom quote"
     parentHref="/events"
     parentLabel="Events"
-  stats={[
-      { value: "65+", label: "Events operated" },
-      { value: "330K+", label: "Participants" },
-      { value: "8K+", label: "Largest single event" },
+    stats={[
+      { value: "65+", label: "Events across all programs" },
+      { value: "330K+", label: "Participants across all programs" },
+      { value: "2,000+", label: "Riders in Gadsden, AL in 2026" },
     ]}
   />;
 }

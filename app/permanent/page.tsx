@@ -1,8 +1,10 @@
 import CategoryPage from "@/components/CategoryPage";
 export default function PermanentPage() {
   return <CategoryPage
-    eyebrow="Permanent" headline={"PERMANENT\nWATERFRONT"} subline="Year-round, revenue-generating waterfront experiences. We set them up, staff them, and manage them so you can focus on your venue."
-    heroImg="/img-donut-boat-hut.png"
+    headline="Waterfront operations"
+    subline="We run your dock, from boat reservations to daily staffing."
+    heroImg="/field/mozarts-lights.jpg"
+    heroAlt="The waterfront at Mozart’s Coffee Roasters on Lake Austin"
     formTitle="ADD A PERMANENT EXPERIENCE"
     items={[
       { title:"Donut Boat Rentals", href:"/permanent/donut-boat-rentals", cat:"PERMANENT", img:"/img-donut-boat.png", color:"#C2410C", tagline:"Most-photographed rental on water", desc:"Giant novelty donut floats that drive social media, foot traffic, and waterfront energy daily.", includes:["Fleet management","Staff","Maintenance","Ticketing"] },

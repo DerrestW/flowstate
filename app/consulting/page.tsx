@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DockPhoto } from "@/components/DockPhoto";
 import ProjectExamples from "@/components/ProjectExamples";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -82,7 +82,7 @@ export default function ConsultingPage() {
             <h1 style={{ margin: "12px 0 0", fontWeight: 800, fontSize: "clamp(36px,6vw,72px)", lineHeight: 1.04, letterSpacing: "-0.035em", color: INK }}>Plans built by people who run the events.</h1>
           </div>
           <div>
-            <p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,19px)", color: BODY }}>We help cities and parks departments turn lakes, waterfronts and public spaces into safe, well-run destinations that earn revenue.</p>
+            <p style={{ margin: 0, fontSize: "clamp(16px,1.5vw,19px)", color: BODY }}>We help cities assess demand, costs and revenue before investing in a site.</p>
             <div style={{ marginTop: 22, display: "flex", flexWrap: "wrap", gap: 12 }}>
               <Link href="#consult" style={{ background: INK, color: "#fff", padding: "15px 24px", borderRadius: 999, fontWeight: 700 }}>Request a consultation</Link>
               <Link href="/consulting/sample-feasibility-study" style={{ color: INK, padding: "14px 24px", borderRadius: 999, border: "1px solid #C9D2DC", fontWeight: 700 }}>Read a sample study</Link>
@@ -92,7 +92,9 @@ export default function ConsultingPage() {
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(10px,2vw,24px)", boxSizing: "border-box" }}>
-        <div style={{ borderRadius: "clamp(16px,2vw,24px)", overflow: "hidden" }}><Image width={1088} height={1500} sizes="(max-width: 1280px) 96vw, 1232px" priority src="/field/mozarts-dock.jpg" alt="The dock for boat and paddleboard rentals on Lake Austin" style={{ width: "100%", height: "auto", aspectRatio: "21 / 9", minHeight: 300, objectFit: "cover", objectPosition: "center 60%", display: "block" }} /></div>
+        <div style={{ position: "relative", width: "100%", borderRadius: "clamp(16px,2vw,24px)", overflow: "hidden", aspectRatio: "21 / 9", minHeight: "clamp(190px,42vw,300px)" }}>
+          <DockPhoto priority sizes="(max-width: 1280px) 96vw, 1232px" />
+        </div>
       </div>
 
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "28px clamp(20px,4vw,40px) 0", boxSizing: "border-box" }}>

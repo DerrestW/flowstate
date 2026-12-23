@@ -67,7 +67,7 @@ export default function ServicesPage() {
             </div>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"1rem" }} className="four-col">
-            {[["9+","Years operating events"],["$1M+","Monthly ad spend managed"],["39K+","Owned social followers"],["2016","Founded in Houston"]].map(([val,label]) => (
+            {[["65+","Events nationwide"],["$1M+","Monthly ad spend managed"],["39K+","Owned social followers"],["2012","Founded in Houston"]].map(([val,label]) => (
               <div key={label} style={{ padding:"1.5rem", background:NAVY_CARD, borderRadius:16, border:BORDER, textAlign:"center", position:"relative", overflow:"hidden" }}>
                 <div style={{ position:"absolute", top:0, left:0, right:0, height:2, background:GRAD }}/>
                 <div style={{ ...DC, fontSize:36, background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", paddingTop:4 }}>{val}</div>

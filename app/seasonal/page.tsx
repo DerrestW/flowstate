@@ -1,8 +1,10 @@
 import CategoryPage from "@/components/CategoryPage";
 export default function SeasonalPage() {
   return <CategoryPage
-    eyebrow="Seasonal" headline={"SEASONAL\nEXPERIENCES"} subline="Time-limited activations designed around seasons, holidays, and community moments. We build them, staff them, and operate them."
-    heroImg="/img-light-show.png"
+    headline="Seasonal events"
+    subline="We produce holiday light shows, outdoor movies and festivals."
+    heroImg="/events/lake-austin-lights/hero.jpg"
+    heroAlt="A floating tunnel of holiday lights on Lake Austin"
     formTitle="BOOK A SEASONAL EXPERIENCE"
     items={[
       { title:"Crawfish Festivals", href:"/seasonal/crawfish-festival", cat:"SEASONAL", img:"/img-color-run-1.png", color:"#C2410C", tagline:"Full production, full pots", desc:"Complete crawfish festival productions — tents, vendors, live music, staffing, and operations.", includes:["Vendor coordination","Tenting","Music/entertainment","Health permits"] },
