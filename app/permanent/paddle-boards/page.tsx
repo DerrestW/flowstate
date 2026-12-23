@@ -5,7 +5,7 @@ export default function Page() {
     slug="paddle-boards"
     title="Paddle Board Rentals"
     cat="PERMANENT"
-    catColor="#8B3CF7"
+    catColor="#6D28D9"
     tagline="Stand up and explore"
     heroImg="/img-sup-rentals.png"
     galleryImgs={["/img-sup-rentals.png"]}

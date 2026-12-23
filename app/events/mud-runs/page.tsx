@@ -5,7 +5,7 @@ export default function Page() {
     slug="mud-run"
     title="Mud Runs"
     cat="EVENT"
-    catColor="#C8A96E"
+    catColor="#8A6A1F"
     tagline="Get dirty. Get loud."
     heroImg="/img-mud-run-2.png"
     galleryImgs={["/img-mud-run-2.png", "/img-mud-run-1.png"]}

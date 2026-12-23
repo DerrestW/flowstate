@@ -5,7 +5,7 @@ export default function Page() {
     slug="color-run"
     title="Color / Graffiti Runs"
     cat="EVENT"
-    catColor="#E86B9A"
+    catColor="#BE185D"
     tagline="Every finish line is a canvas"
     heroImg="/img-color-run-1.png"
     galleryImgs={["/img-color-run-1.png", "/img-color-run-2.png"]}

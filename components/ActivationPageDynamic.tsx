@@ -60,9 +60,8 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
   const allImgs = Array.isArray(data.galleryImgs) && data.galleryImgs.length ? data.galleryImgs : [data.heroImg];
 
   return (
-    <div style={{ fontFamily:"'Barlow',sans-serif", background:NAVY, color:SAND }}>
+    <div style={{ fontFamily:"'Manrope',sans-serif", background:NAVY, color:SAND }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&display=swap');
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
         @media(max-width:768px){
           .act-layout{grid-template-columns:1fr!important}
@@ -73,9 +72,9 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
       `}</style>
       <SiteNav/>
       {videoOpen && data.videoId && (
-        <div onClick={()=>setVideoOpen(false)} style={{ position:"fixed", inset:0, background:"rgba(17,24,39,0.95)", zIndex:9999, display:"flex", alignItems:"center", justifyContent:"center", padding:"1rem" }}>
+        <div onClick={()=>setVideoOpen(false)} style={{ position:"fixed", inset:0, background:"rgba(10,18,32,0.92)", zIndex:9999, display:"flex", alignItems:"center", justifyContent:"center", padding:"1rem" }}>
           <div onClick={e=>e.stopPropagation()} style={{ width:"100%", maxWidth:900, position:"relative" }}>
-            <button onClick={()=>setVideoOpen(false)} style={{ position:"absolute", top:-44, right:0, background:"none", border:"none", color:SAND, fontSize:28, cursor:"pointer" }}>✕</button>
+            <button aria-label="Close video" onClick={()=>setVideoOpen(false)} style={{ position:"absolute", top:-44, right:0, background:"none", border:"none", color:"#fff", fontSize:28, cursor:"pointer" }}>✕</button>
             <div style={{ position:"relative", paddingBottom:"56.25%", height:0, borderRadius:16, overflow:"hidden" }}>
               <iframe src={`https://www.youtube.com/embed/${data.videoId}?autoplay=1`} style={{ position:"absolute", top:0, left:0, width:"100%", height:"100%", border:"none" }} allow="autoplay; fullscreen" allowFullScreen/>
             </div>
@@ -83,41 +82,41 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
         </div>
       )}
 
-      <div style={{ paddingTop:64 }}>
+      <div style={{ paddingTop:72 }}>
         <div style={{ maxWidth:1100, margin:"0 auto", padding:"1.5rem 1.5rem 0" }}>
-          <Link href={data.parentHref} style={{ fontSize:12, color:DIM, fontWeight:500, display:"inline-flex", alignItems:"center", gap:6 }}>← {data.parentLabel}</Link>
+          <Link href={data.parentHref} style={{ fontSize:14, color:BLUE, fontWeight:600, display:"inline-flex", alignItems:"center", gap:6 }}>← {data.parentLabel}</Link>
         </div>
 
         <div style={{ maxWidth:1100, margin:"0 auto", padding:"1.5rem 1.5rem 0", display:"grid", gridTemplateColumns:"1fr 360px", gap:"3rem", alignItems:"start" }} className="act-layout">
           {/* Left */}
           <div>
-            <div style={{ position:"relative", borderRadius:16, overflow:"hidden", height:420, marginBottom:"0.75rem" }}>
+            <div style={{ position:"relative", borderRadius:18, overflow:"hidden", height:"clamp(260px,45vw,440px)", marginBottom:"0.75rem" }}>
               <img src={allImgs[activeImg]} alt={data.title} style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
               <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(17,24,39,0.6) 0%, transparent 60%)" }}/>
               {data.videoId && (
                 <button onClick={()=>setVideoOpen(true)} style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:60, height:60, borderRadius:"50%", background:"rgba(255,255,255,0.15)", border:"2px solid rgba(255,255,255,0.5)", backdropFilter:"blur(8px)", cursor:"pointer", fontSize:20, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center" }}>▶</button>
               )}
-              <span style={{ position:"absolute", bottom:16, left:16, fontSize:9, fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase", padding:"4px 12px", borderRadius:100, border:`0.5px solid ${data.catColor}60`, color:data.catColor, background:"rgba(17,24,39,0.75)" }}>{data.cat}</span>
+              <span style={{ position:"absolute", bottom:16, left:16, fontSize:12, fontWeight:700, padding:"5px 12px", borderRadius:999, color:"#0F1B2D", background:"rgba(255,255,255,0.92)", textTransform:"capitalize" }}>{data.cat.toLowerCase()}</span>
             </div>
             {allImgs.length > 1 && (
               <div style={{ display:"flex", gap:8, marginBottom:"2.5rem" }}>
                 {allImgs.map((img,i) => (
-                  <div key={i} onClick={()=>setActiveImg(i)} style={{ width:80, height:60, borderRadius:8, overflow:"hidden", cursor:"pointer", border:`2px solid ${activeImg===i?data.catColor:"transparent"}`, transition:"border-color 0.15s", flexShrink:0 }}>
+                  <div key={i} onClick={()=>setActiveImg(i)} style={{ width:80, height:60, borderRadius:8, overflow:"hidden", cursor:"pointer", border:`2px solid ${activeImg===i?BLUE:"transparent"}`, transition:"border-color 0.15s", flexShrink:0 }}>
                     <img src={img} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
                   </div>
                 ))}
               </div>
             )}
 
-            <h2 style={{ ...DC, fontSize:28, letterSpacing:1, marginBottom:"1rem", marginTop:"1.5rem" }}>ABOUT THIS ACTIVATION</h2>
-            <p style={{ fontSize:16, color:MUTED, lineHeight:1.8, fontWeight:300, marginBottom:"2.5rem" }}>{data.about}</p>
+            <h2 style={{ ...DC, fontSize:28, letterSpacing:"-0.02em", marginBottom:"0.75rem", marginTop:"1.5rem" }}>About this activation</h2>
+            <p style={{ fontSize:17, color:MUTED, lineHeight:1.75, marginBottom:"2.5rem" }}>{data.about}</p>
 
-            <h2 style={{ ...DC, fontSize:24, letterSpacing:1, marginBottom:"1.25rem" }}>WHAT'S INCLUDED</h2>
+            <h2 style={{ ...DC, fontSize:24, letterSpacing:"-0.02em", marginBottom:"1rem" }}>What&apos;s included</h2>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))", gap:"0.75rem", marginBottom:"2.5rem" }} className="act-includes">
               {data.includes.map(inc => (
-                <div key={inc} style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 14px", background:NAVY_CARD, borderRadius:10, border:BORDER }}>
-                  <span style={{ color:data.catColor, fontSize:14, flexShrink:0 }}>✓</span>
-                  <span style={{ fontSize:13, color:MUTED, fontWeight:400 }}>{inc}</span>
+                <div key={inc} style={{ display:"flex", alignItems:"center", gap:10, padding:"12px 14px", background:NAVY_MID, borderRadius:12 }}>
+                  <span aria-hidden="true" style={{ color:BLUE, fontSize:14, fontWeight:800, flexShrink:0 }}>✓</span>
+                  <span style={{ fontSize:15, color:SAND, fontWeight:500 }}>{inc}</span>
                 </div>
               ))}
             </div>
@@ -125,10 +124,9 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
             {data.stats && data.stats.length > 0 && (
               <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))", gap:"1rem" }} className="act-stats">
                 {data.stats.map(s => (
-                  <div key={s.label} style={{ padding:"1.5rem", background:NAVY_CARD, borderRadius:14, border:BORDER, textAlign:"center", position:"relative", overflow:"hidden" }}>
-                    <div style={{ position:"absolute", top:0, left:0, right:0, height:2, background:GRAD }}/>
-                    <div style={{ ...DC, fontSize:34, background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", paddingTop:4 }}>{s.value}</div>
-                    <div style={{ fontSize:11, color:DIM, fontWeight:600, letterSpacing:"0.06em", textTransform:"uppercase", marginTop:4 }}>{s.label}</div>
+                  <div key={s.label} style={{ padding:"1.25rem", background:NAVY_CARD, borderRadius:14, border:`1px solid ${BORDER}`, textAlign:"center" }}>
+                    <div style={{ ...DC, fontSize:32, color:SAND, letterSpacing:"-0.02em" }}>{s.value}</div>
+                    <div style={{ fontSize:13, color:DIM, fontWeight:600, marginTop:2 }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -137,21 +135,21 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
 
           {/* Sidebar */}
           <div className="act-sidebar" style={{ position:"sticky", top:88 }}>
-            <div style={{ background:NAVY_MID, borderRadius:18, padding:"1.75rem", border:"0.5px solid rgba(226,232,240,0.1)" }}>
-              <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:100, background:`${data.catColor}18`, color:data.catColor, border:`0.5px solid ${data.catColor}40`, marginBottom:"1rem", display:"inline-block" }}>{data.cat}</span>
-              <h1 style={{ ...DC, fontSize:"clamp(26px,3vw,38px)", lineHeight:0.95, letterSpacing:1, marginBottom:"0.5rem" }}>{data.title}</h1>
-              <p style={{ fontSize:14, color:MUTED, marginBottom:"1.5rem", fontStyle:"italic", fontWeight:300 }}>{data.tagline}</p>
+            <div style={{ background:"#fff", borderRadius:18, padding:"1.75rem", border:`1px solid ${BORDER}`, boxShadow:"0 18px 40px rgba(15,27,45,0.08)" }}>
+              <span style={{ fontSize:13, fontWeight:700, padding:"4px 12px", borderRadius:999, background:"#E8F1FD", color:BLUE, marginBottom:"1rem", display:"inline-block", textTransform:"capitalize" }}>{data.cat.toLowerCase()}</span>
+              <h1 style={{ ...DC, fontSize:"clamp(28px,3vw,38px)", lineHeight:1.05, letterSpacing:"-0.03em", marginBottom:"0.5rem" }}>{data.title}</h1>
+              <p style={{ fontSize:16, color:MUTED, marginBottom:"1.5rem" }}>{data.tagline}</p>
 
               {([data.capacity&&["Capacity",data.capacity], data.duration&&["Duration",data.duration], data.pricing&&["Pricing",data.pricing]] as ([string,string]|false)[]).filter((x): x is [string,string] => !!x).map(([label,value]) => (
-                <div key={label} style={{ display:"flex", justifyContent:"space-between", padding:"0.75rem 0", borderBottom:BORDER }}>
-                  <span style={{ fontSize:11, fontWeight:600, letterSpacing:"0.06em", textTransform:"uppercase", color:DIM }}>{label}</span>
-                  <span style={{ fontSize:13, fontWeight:600, color:SAND }}>{value}</span>
+                <div key={label} style={{ display:"flex", justifyContent:"space-between", gap:12, padding:"0.75rem 0", borderTop:`1px solid ${BORDER}` }}>
+                  <span style={{ fontSize:14, fontWeight:600, color:DIM }}>{label}</span>
+                  <span style={{ fontSize:14, fontWeight:700, color:SAND, textAlign:"right" }}>{value}</span>
                 </div>
               ))}
 
               <div style={{ marginTop:"1.5rem", display:"flex", flexDirection:"column", gap:10 }}>
-                <a href="#inquiry" style={{ display:"block", textAlign:"center", fontSize:14, fontWeight:900, fontStyle:"italic", letterSpacing:"0.06em", textTransform:"uppercase", padding:"13px", borderRadius:100, background:GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif" }}>Get a Quote →</a>
-                <a href="/#contact" style={{ display:"block", textAlign:"center", fontSize:13, fontWeight:600, padding:"11px", borderRadius:100, border:"0.5px solid rgba(226,232,240,0.2)", color:MUTED }}>Ask a Question</a>
+                <a href="#inquiry" style={{ display:"block", textAlign:"center", fontSize:16, fontWeight:700, padding:"14px", borderRadius:999, background:SAND, color:"#fff" }}>Request a proposal</a>
+                <a href="/#contact" style={{ display:"block", textAlign:"center", fontSize:15, fontWeight:700, padding:"13px", borderRadius:999, border:"1px solid #C9D2DC", color:SAND }}>Ask a question</a>
               </div>
             </div>
           </div>
@@ -159,10 +157,10 @@ export default function ActivationPageDynamic(fallback: StaticFallback) {
 
         {/* Inquiry form */}
         <section id="inquiry" style={{ padding:"5rem 1.5rem", background:NAVY_MID, marginTop:"4rem" }}>
-          <div style={{ maxWidth:660, margin:"0 auto" }}>
+          <div style={{ maxWidth:720, margin:"0 auto", background:"#fff", border:`1px solid ${BORDER}`, borderRadius:20, padding:"clamp(20px,4vw,40px)" }}>
             <div style={{ marginBottom:"2.5rem" }}>
-              <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.16em", textTransform:"uppercase", color:BLUE, marginBottom:8 }}>Book This Activation</div>
-              <h2 style={{ ...DC, fontSize:"clamp(28px,4vw,48px)", lineHeight:0.95, letterSpacing:1 }}>HOST {data.title.toUpperCase()}<br/>IN YOUR CITY</h2>
+              <div style={{ fontSize:14, fontWeight:700, color:BLUE, marginBottom:8 }}>Book this activation</div>
+              <h2 style={{ ...DC, fontSize:"clamp(28px,4vw,44px)", lineHeight:1.1, letterSpacing:"-0.03em" }}>Host {data.title} in your city</h2>
             </div>
             <EventInquiryForm defaultExperience={data.title}/>
           </div>

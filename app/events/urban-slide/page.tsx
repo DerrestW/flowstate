@@ -5,7 +5,7 @@ export default function Page() {
     slug="urban-slide"
     title="Urban Slide"
     cat="EVENT"
-    catColor="#2196F3"
+    catColor="#1D6FE0"
     tagline="1,000 feet of pure summer"
     heroImg="/img-urban-slide.png"
     galleryImgs={["/img-urban-slide.png", "/img-urban-slide-splash.png"]}

@@ -2,54 +2,36 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-export const GRAD = "linear-gradient(90deg, #2196F3 0%, #8B3CF7 50%, #FF6B2B 100%)";
-export const BLUE = "#2196F3";
-export const ORANGE = "#FF6B2B";
-export const NAVY = "#111827";
-export const NAVY_MID = "#1A2235";
-export const NAVY_CARD = "#1E2A3F";
-export const SAND = "#F1F5F9";
-export const MUTED = "rgba(226,232,240,0.75)";
-export const DIM = "rgba(226,232,240,0.45)";
-export const BORDER = "rgba(226,232,240,0.1)";
-export const DC: React.CSSProperties = { fontFamily:"'Barlow Condensed',sans-serif", fontStyle:"italic", fontWeight:900 };
+// Design tokens (light, civic style). Legacy names kept so every page picks up the new look.
+export const INK = "#0F1B2D";        // headings, primary buttons
+export const GRAD = "linear-gradient(90deg, #0F1B2D 0%, #0F1B2D 100%)"; // was the brand gradient; now solid ink
+export const BLUE = "#1D6FE0";       // accent: labels, links
+export const ORANGE = "#C2410C";     // secondary accent (passes contrast on white)
+export const NAVY = "#FFFFFF";       // page background
+export const NAVY_MID = "#F4F6F8";   // soft section background
+export const NAVY_CARD = "#FFFFFF";  // card background
+export const SAND = "#0F1B2D";       // primary text
+export const MUTED = "#4A5767";      // body text
+export const DIM = "#5B6878";        // secondary text
+export const BORDER = "#E3E8EE";     // hairlines
+export const FONT = "'Manrope',sans-serif";
+export const DC: React.CSSProperties = { fontFamily:FONT, fontWeight:800 };
 
-export function LogoMark({ size=38 }: { size?: number }) {
+export function LogoMark({ size=30 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
-      <defs>
-        <linearGradient id="lgorb" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2196F3"/><stop offset="55%" stopColor="#8B3CF7"/><stop offset="100%" stopColor="#FF6B2B"/>
-        </linearGradient>
-        <linearGradient id="lgw1" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#64B5F6" stopOpacity="0.9"/><stop offset="100%" stopColor="#2196F3" stopOpacity="0.6"/>
-        </linearGradient>
-        <linearGradient id="lgw2" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#2196F3"/><stop offset="100%" stopColor="#8B3CF7"/>
-        </linearGradient>
-        <linearGradient id="lgw3" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FF6B2B"/><stop offset="100%" stopColor="#FFB347" stopOpacity="0.8"/>
-        </linearGradient>
-        <clipPath id="lgclip"><circle cx="50" cy="50" r="46"/></clipPath>
-      </defs>
-      <circle cx="50" cy="50" r="46" stroke="url(#lgorb)" strokeWidth="4" fill="none" opacity="0.85"/>
-      <g clipPath="url(#lgclip)">
-        <path d="M4 35C20 25,30 45,50 35C70 25,80 45,96 35L96 22C80 32,70 12,50 22C30 32,20 12,4 22Z" fill="url(#lgw1)"/>
-        <path d="M4 50C20 40,30 60,50 50C70 40,80 60,96 50L96 37C80 47,70 27,50 37C30 47,20 27,4 37Z" fill="url(#lgw2)"/>
-        <path d="M4 65C20 55,30 75,50 65C70 55,80 75,96 65L96 52C80 62,70 42,50 52C30 62,20 42,4 52Z" fill="url(#lgw3)"/>
-      </g>
+    <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
+      <rect width="30" height="30" rx="8" fill="#0F1B2D"/>
+      <path d="M7 18c3-4 5-4 8 0s5 4 8 0" stroke="#FF6B2B" strokeWidth="2.4" fill="none" strokeLinecap="round"/>
+      <circle cx="15" cy="10" r="2.4" fill="#fff"/>
     </svg>
   );
 }
 
 export function NavLogo({ dark=false }: { dark?: boolean }) {
   return (
-    <Link href="/" style={{ display:"flex", alignItems:"center", gap:10 }}>
-      <LogoMark size={32}/>
-      <div style={{ fontFamily:"'Barlow Condensed',sans-serif", lineHeight:1 }}>
-        <div style={{ fontSize:19, fontWeight:900, fontStyle:"italic", letterSpacing:1, background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>FLOWSTATE</div>
-        <div style={{ fontSize:8, fontWeight:600, letterSpacing:"0.22em", color: dark ? "rgba(4,8,15,0.4)" : "rgba(238,240,245,0.4)" }}>EXPERIENCES</div>
-      </div>
+    <Link href="/" style={{ display:"flex", alignItems:"center", gap:10, color: dark ? "#fff" : INK, fontFamily:FONT, fontWeight:800, fontSize:20, letterSpacing:"-0.3px" }}>
+      <LogoMark size={30}/>
+      City Activations
     </Link>
   );
 }
@@ -66,17 +48,24 @@ const NAV_ITEMS = [
     {label:"Crawfish Festivals",href:"/seasonal/crawfish-festival"},
     {label:"Movies on the Lake",href:"/seasonal/movies-on-the-lake"},
   ]},
-  { label:"Permanent", href:"/permanent", children:[
+  { label:"Waterfront", href:"/permanent", children:[
     {label:"Donut Boat Rentals",href:"/permanent/donut-boat-rentals"},
     {label:"Boat Rentals",href:"/permanent/boat-rentals"},
     {label:"Paddle Boards",href:"/permanent/paddle-boards"},
   ]},
-  { label:"Live Now", href:"/live" },
+  { label:"Consulting", href:"/consulting", children:[
+    { label:"Consulting services", href:"/consulting" },
+    { label:"Conversation reports", href:"/consulting#research" },
+    { label:"Sample feasibility study", href:"/consulting/sample-feasibility-study" },
+  ]},
   { label:"Services", href:"/services", children:[
+    { label:"DMO marketing", href:"/#dmo" },
+    { label:"Ticketing (Townfetti)", href:"https://townfetti.com" },
     { label:"Event Operations", href:"/services#event-operations" },
     { label:"Destination Marketing", href:"/services#destination-marketing" },
     { label:"Media Buying", href:"/services#media-buying" },
   ]},
+  { label:"Live now", href:"/live" },
 ];
 
 export function SiteNav() {
@@ -96,16 +85,15 @@ export function SiteNav() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&display=swap');
-        .nav-link:hover{color:#F1F5F9!important}
-        .drop-item:hover{background:rgba(33,150,243,0.1)!important;color:#F1F5F9!important}
-        .mob-link:hover{color:#F1F5F9!important}
+        .nav-link:hover{color:#1D6FE0!important}
+        .drop-item:hover{background:#F4F6F8!important;color:#0F1B2D!important}
+        .mob-link:hover{color:#1D6FE0!important}
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
-        @media(max-width:768px){.nav-desktop{display:none!important}.nav-hamburger{display:flex!important}}
-        @media(min-width:769px){.nav-hamburger{display:none!important}}
+        @media(max-width:1060px){.nav-desktop{display:none!important}.nav-hamburger{display:flex!important}}
+        @media(min-width:1061px){.nav-hamburger{display:none!important}}
       `}</style>
 
-      <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:1000, height:64, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 1.5rem", background: scrolled||mobileOpen ? "rgba(17,24,39,0.98)" : "transparent", backdropFilter: scrolled||mobileOpen ? "blur(16px)" : "none", borderBottom: scrolled||mobileOpen ? "0.5px solid rgba(226,232,240,0.07)" : "none", transition:"all 0.3s ease" }}>
+      <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:1000, height:64, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 clamp(16px,3vw,32px)", background:"rgba(255,255,255,0.96)", backdropFilter:"blur(12px)", borderBottom: scrolled||mobileOpen ? `1px solid ${BORDER}` : "1px solid transparent", fontFamily:FONT, transition:"border-color 0.3s ease" }}>
         <NavLogo/>
 
         {/* Desktop nav */}
@@ -114,48 +102,50 @@ export function SiteNav() {
             <div key={item.href} style={{ position:"relative" }}
               onMouseEnter={() => item.children && setOpenMenu(item.href)}
               onMouseLeave={() => setOpenMenu(null)}>
-              <Link href={item.href} className="nav-link" style={{ fontSize:13, fontWeight:600, letterSpacing:"0.04em", textTransform:"uppercase", color:MUTED, padding:"8px 12px", borderRadius:8, display:"flex", alignItems:"center", gap:4, transition:"color 0.2s" }}>
+              <Link href={item.href} className="nav-link" style={{ fontSize:15, fontWeight:600, color:INK, padding:"8px 11px", borderRadius:8, display:"flex", alignItems:"center", gap:4, transition:"color 0.2s" }}>
                 {item.label}
                 {item.children && <span style={{ fontSize:9, opacity:0.5 }}>▾</span>}
               </Link>
               {item.children && openMenu===item.href && (
-                <div style={{ position:"absolute", top:"100%", left:0, background:"#1A2235", border:"0.5px solid rgba(226,232,240,0.1)", borderRadius:12, padding:"0.5rem", minWidth:200, boxShadow:"0 20px 40px rgba(0,0,0,0.5)", zIndex:100 }}>
+                <div style={{ position:"absolute", top:"100%", left:0, background:"#fff", border:`1px solid ${BORDER}`, borderRadius:14, padding:"0.5rem", minWidth:220, boxShadow:"0 18px 40px rgba(15,27,45,0.12)", zIndex:100 }}>
                   {item.children.map(child => (
-                    <Link key={child.href} href={child.href} className="drop-item" style={{ display:"block", padding:"8px 14px", fontSize:13, fontWeight:500, color:MUTED, borderRadius:8, transition:"all 0.15s" }}>{child.label}</Link>
+                    <Link key={child.href} href={child.href} className="drop-item" style={{ display:"block", padding:"9px 14px", fontSize:14, fontWeight:500, color:MUTED, borderRadius:8, transition:"all 0.15s" }}>{child.label}</Link>
                   ))}
                 </div>
               )}
             </div>
           ))}
-          <Link href="/#contact" style={{ fontSize:12, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", padding:"9px 20px", borderRadius:100, background:GRAD, color:"#fff", marginLeft:8, fontFamily:"'Barlow Condensed',sans-serif", fontStyle:"italic" }}>Get a Quote</Link>
+          <Link href="/#contact" style={{ fontSize:15, fontWeight:700, padding:"11px 20px", borderRadius:999, background:INK, color:"#fff", marginLeft:10 }}>Request a proposal</Link>
         </div>
 
         {/* Mobile hamburger */}
-        <button className="nav-hamburger" onClick={() => setMobileOpen(o => !o)} style={{ background:"none", border:"none", color:SAND, fontSize:24, cursor:"pointer", padding:8, display:"none" }}>
-          {mobileOpen ? "✕" : "☰"}
+        <button className="nav-hamburger" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(o => !o)} style={{ background:"#fff", border:"1px solid #D5DCE4", borderRadius:999, width:44, height:44, alignItems:"center", justifyContent:"center", cursor:"pointer", display:"none" }}>
+          {mobileOpen
+            ? <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#0F1B2D" strokeWidth="2"/></svg>
+            : <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="#0F1B2D" strokeWidth="2"/></svg>}
         </button>
       </nav>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div style={{ position:"fixed", top:64, left:0, right:0, bottom:0, background:"rgba(17,24,39,0.99)", zIndex:999, overflowY:"auto", padding:"1.5rem" }}>
+        <div style={{ position:"fixed", top:64, left:0, right:0, bottom:0, background:"#fff", zIndex:999, overflowY:"auto", padding:"1.5rem", fontFamily:FONT }}>
           {NAV_ITEMS.map(item => (
             <div key={item.href} style={{ marginBottom:"0.25rem" }}>
-              <Link href={item.href} onClick={() => setMobileOpen(false)} className="mob-link" style={{ display:"block", padding:"12px 0", fontSize:20, fontWeight:700, fontStyle:"italic", fontFamily:"'Barlow Condensed',sans-serif", color:SAND, letterSpacing:0.5, borderBottom:"0.5px solid rgba(226,232,240,0.06)", transition:"color 0.15s" }}>
-                {item.label.toUpperCase()}
+              <Link href={item.href} onClick={() => setMobileOpen(false)} className="mob-link" style={{ display:"block", padding:"14px 0", fontSize:20, fontWeight:800, color:INK, borderBottom:`1px solid ${BORDER}`, transition:"color 0.15s" }}>
+                {item.label}
               </Link>
               {item.children && (
                 <div style={{ padding:"0.5rem 0 0.75rem 1rem" }}>
                   {item.children.map(child => (
-                    <Link key={child.href} href={child.href} onClick={() => setMobileOpen(false)} style={{ display:"block", padding:"7px 0", fontSize:14, color:MUTED, fontWeight:500 }}>{child.label}</Link>
+                    <Link key={child.href} href={child.href} onClick={() => setMobileOpen(false)} style={{ display:"block", padding:"8px 0", fontSize:15, color:MUTED, fontWeight:500 }}>{child.label}</Link>
                   ))}
                 </div>
               )}
             </div>
           ))}
           <div style={{ marginTop:"1.5rem" }}>
-            <Link href="/#contact" onClick={() => setMobileOpen(false)} style={{ display:"block", textAlign:"center", fontSize:15, fontWeight:900, fontStyle:"italic", letterSpacing:"0.06em", textTransform:"uppercase", padding:"15px", borderRadius:100, background:GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif" }}>
-              Get a Quote
+            <Link href="/#contact" onClick={() => setMobileOpen(false)} style={{ display:"block", textAlign:"center", fontSize:16, fontWeight:700, padding:"15px", borderRadius:999, background:INK, color:"#fff" }}>
+              Request a proposal
             </Link>
           </div>
         </div>
@@ -165,54 +155,56 @@ export function SiteNav() {
 }
 
 export function SiteFooter() {
+  const cols: { title: string; links: [string,string][] }[] = [
+    { title:"Services", links:[["Event production","/events"],["Waterfront operations","/permanent"],["Seasonal events","/seasonal"],["Consulting","/consulting"],["DMO marketing","/#dmo"],["Ticketing (Townfetti)","https://townfetti.com"]] },
+    { title:"Company", links:[["Our story","/#story"],["Case studies","/#work"],["For procurement","/#capabilities"],["Live now","/live"],["Contact","/#contact"]] },
+  ];
   return (
-    <footer style={{ background:"#0A1020", borderTop:"0.5px solid rgba(226,232,240,0.06)", padding:"3rem 1.5rem 1.5rem" }}>
-      <div style={{ maxWidth:1200, margin:"0 auto" }}>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))", gap:"2rem", marginBottom:"2.5rem" }}>
-          <div>
-            <NavLogo/>
-            <p style={{ fontSize:13, color:MUTED, lineHeight:1.7, marginTop:"1rem", fontWeight:300 }}>Houston-based outdoor experience company. Operating since 2016 with 65+ events and 330,000+ participants.</p>
+    <footer style={{ background:"#fff", borderTop:`1px solid ${BORDER}`, fontFamily:FONT }}>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"48px clamp(20px,4vw,40px) 24px", display:"flex", flexWrap:"wrap", gap:32 }}>
+        <div style={{ flex:"2 1 280px", minWidth:0 }}>
+          <NavLogo/>
+          <p style={{ fontSize:15, color:DIM, lineHeight:1.65, marginTop:"0.9rem", maxWidth:320 }}>Events, waterfront programs and planning for public spaces. Based in Houston, Texas, since 2016.</p>
+        </div>
+        {cols.map(col => (
+          <div key={col.title} style={{ flex:"1 1 160px", minWidth:0, display:"flex", flexDirection:"column", gap:8, fontSize:15 }}>
+            <strong style={{ color:INK }}>{col.title}</strong>
+            {col.links.map(([label,href]) => (
+              <Link key={label} href={href} style={{ color:MUTED }}>{label}</Link>
+            ))}
           </div>
-          {[
-            { title:"Events", links:[["Urban Slide","/events/urban-slide"],["Mud Runs","/events/mud-runs"],["Color Runs","/events/color-runs"],["5K / Marathons","/events/5k-marathons"],["Conventions","/events/conventions"]] },
-            { title:"Seasonal & Permanent", links:[["Light Shows","/seasonal/light-shows"],["Crawfish Festival","/seasonal/crawfish-festival"],["Boat Rentals","/permanent/boat-rentals"],["Donut Boats","/permanent/donut-boat-rentals"],["Live Now","/live"]] },
-            { title:"Services", links:[["Event Operations","/services#event-operations"],["Destination Marketing","/services#destination-marketing"],["Media Buying","/services#media-buying"],["Contact","/#contact"],["Admin Login","/admin"]] },
-          ].map(col => (
-            <div key={col.title}>
-              <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", color:DIM, marginBottom:"1rem" }}>{col.title}</div>
-              {col.links.map(([label,href]) => (
-                <Link key={href} href={href} style={{ display:"block", fontSize:13, color:MUTED, marginBottom:8, fontWeight:400 }}>{label}</Link>
-              ))}
-            </div>
-          ))}
+        ))}
+        <div style={{ flex:"1 1 200px", minWidth:0, display:"flex", flexDirection:"column", gap:8, fontSize:15 }}>
+          <strong style={{ color:INK }}>Contact</strong>
+          <a href="mailto:derrest@cityactivations.com" style={{ color:MUTED }}>derrest@cityactivations.com</a>
+          <span style={{ color:MUTED }}>Houston, Texas</span>
         </div>
-        <div style={{ borderTop:"0.5px solid rgba(226,232,240,0.06)", paddingTop:"1.25rem", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:8 }}>
-          <div style={{ fontSize:12, color:DIM }}>© 2025 FlowState Experiences LLC · Houston, TX · Since 2016</div>
-          <div style={{ fontSize:12, color:DIM }}>info@flowstateexperiences.com</div>
-        </div>
+      </div>
+      <div style={{ maxWidth:1280, margin:"0 auto", padding:"18px clamp(20px,4vw,40px) 32px", display:"flex", flexWrap:"wrap", justifyContent:"space-between", gap:8, fontSize:14, color:DIM }}>
+        <span>© {new Date().getFullYear()} City Activations · FlowState Experiences LLC</span>
       </div>
     </footer>
   );
 }
 
 export function GradientBtn({ children, href, onClick, size="md" }: { children: React.ReactNode; href?: string; onClick?: () => void; size?: "sm"|"md"|"lg" }) {
-  const pad = size==="lg"?"15px 40px":size==="sm"?"7px 16px":"11px 28px";
-  const fs = size==="lg"?15:size==="sm"?11:13;
-  const style: React.CSSProperties = { fontSize:fs, fontWeight:700, fontStyle:"italic", letterSpacing:"0.06em", textTransform:"uppercase", padding:pad, borderRadius:100, background:GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif", border:"none", display:"inline-block", cursor:"pointer" };
+  const pad = size==="lg"?"15px 28px":size==="sm"?"8px 16px":"12px 22px";
+  const fs = size==="lg"?16:size==="sm"?13:15;
+  const style: React.CSSProperties = { fontSize:fs, fontWeight:700, padding:pad, borderRadius:999, background:INK, color:"#fff", fontFamily:FONT, border:"none", display:"inline-block", cursor:"pointer" };
   if (href) return <Link href={href} style={style}>{children}</Link>;
   return <button onClick={onClick} style={style}>{children}</button>;
 }
 
 export function SectionEyebrow({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.16em", textTransform:"uppercase", color:BLUE, marginBottom:"0.75rem" }}>{children}</div>;
+  return <div style={{ fontSize:14, fontWeight:700, color:BLUE, marginBottom:"0.6rem", fontFamily:FONT }}>{children}</div>;
 }
 
 export function SectionHeading({ children, light=false }: { children: React.ReactNode; light?: boolean }) {
-  return <h2 style={{ ...DC, fontSize:"clamp(32px,4.5vw,58px)", lineHeight:0.95, letterSpacing:1, color: light ? "#04080F" : SAND, marginBottom:"1rem" }}>{children}</h2>;
+  return <h2 style={{ ...DC, fontSize:"clamp(30px,4vw,48px)", lineHeight:1.1, letterSpacing:"-0.03em", color: light ? "#fff" : SAND, marginBottom:"1rem" }}>{children}</h2>;
 }
 
 const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
-const INTEREST_OPTIONS = ["Urban Slide","Mud Run","Color Run","5K/Marathon","Triathlon","Convention","Trade Show","Crawfish Festival","Light Show","Movies on Lake","Donut Boat","Boat Rentals","Paddle Boards","Fundraiser","Street Closure","Ticketing","Staffing","Marketing"];
+const INTEREST_OPTIONS = ["Consulting","Feasibility Study","Conversation Report","DMO Marketing","Urban Slide","Mud Run","Color Run","5K/Marathon","Triathlon","Convention","Trade Show","Crawfish Festival","Light Show","Movies on Lake","Donut Boat","Boat Rentals","Paddle Boards","Fundraiser","Street Closure","Ticketing","Staffing","Marketing"];
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -229,7 +221,7 @@ function DatePicker({ value, onChange, inputStyle }: { value: string; onChange: 
   const maxDay = month && year ? daysInMonth(parseInt(month), parseInt(year)) : 31;
   const days = Array.from({ length: maxDay }, (_, i) => i + 1);
 
-  const sel: React.CSSProperties = { ...inputStyle, cursor: "pointer", appearance: "none" as const, WebkitAppearance: "none" as const, backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F1F5F9' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`, backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center", paddingRight: 32 };
+  const sel: React.CSSProperties = { ...inputStyle, cursor: "pointer", appearance: "none" as const, WebkitAppearance: "none" as const, backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A5767' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`, backgroundRepeat: "no-repeat", backgroundPosition: "right 12px center", paddingRight: 32 };
 
   const update = (m: string, d: string, y: string) => {
     if (m && d && y) {
@@ -278,17 +270,17 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
     } finally { setLoading(false); }
   };
   const today = new Date().toISOString().slice(0,10);
-  const IS: React.CSSProperties = { width:"100%", padding:"12px 14px", fontSize:15, borderRadius:10, border:"0.5px solid rgba(226,232,240,0.18)", background:"rgba(226,232,240,0.06)", color:SAND, fontFamily:"'Barlow',sans-serif" };
-  const LS: React.CSSProperties = { fontSize:11, fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase" as const, color:MUTED, marginBottom:6, display:"block" };
+  const IS: React.CSSProperties = { width:"100%", boxSizing:"border-box", padding:"13px 14px", fontSize:16, borderRadius:12, border:"1px solid #C9D2DC", background:"#fff", color:INK, fontFamily:FONT };
+  const LS: React.CSSProperties = { fontSize:14, fontWeight:600, color:INK, marginBottom:6, display:"block", fontFamily:FONT };
   const req = <span aria-hidden="true" style={{ color:ORANGE }}> *</span>;
   if (submitted) return (
-    <div role="status" style={{ textAlign:"center", padding:"3rem 2rem", border:"0.5px solid rgba(33,150,243,0.3)", borderRadius:20, background:"rgba(33,150,243,0.06)" }}>
-      <div style={{ ...DC,fontSize:48, background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", marginBottom:"0.75rem" }}>YOU&apos;RE IN.</div>
+    <div role="status" style={{ textAlign:"center", padding:"3rem 2rem", border:`1px solid ${BORDER}`, borderRadius:20, background:"#F4F6F8", fontFamily:FONT }}>
+      <div style={{ ...DC, fontSize:36, color:INK, letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Thanks, we got it.</div>
       <p style={{ color:MUTED, margin:0 }}>Thanks, {form.name.split(" ")[0] || "friend"}. We&apos;ll reply to <strong style={{ color:SAND }}>{form.email}</strong> within 48 hours.</p>
     </div>
   );
   return (
-    <form onSubmit={submit} noValidate={false} style={{ display:"flex", flexDirection:"column", gap:"1.25rem" }}>
+    <form onSubmit={submit} noValidate={false} style={{ display:"flex", flexDirection:"column", gap:"1.25rem", fontFamily:FONT }}>
       {/* Honeypot: off-screen (not display:none, which many bots skip). Humans never see or tab to it. */}
       <div aria-hidden="true" style={{ position:"absolute", left:"-10000px", top:"auto", width:1, height:1, overflow:"hidden" }}>
         <label htmlFor="inq-website">Website</label>
@@ -326,7 +318,7 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
           <legend style={LS}>What are you interested in?</legend>
           <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
             {INTEREST_OPTIONS.map(v=>{const a=form.experience_interest.includes(v);return(
-              <button type="button" key={v} aria-pressed={a} onClick={()=>toggle(v)} style={{ fontSize:12, padding:"7px 14px", borderRadius:100, cursor:"pointer", background:a?"rgba(33,150,243,0.18)":"transparent", color:a?SAND:MUTED, border:`0.5px solid ${a?"rgba(33,150,243,0.6)":"rgba(226,232,240,0.18)"}`, fontFamily:"inherit", transition:"all 0.15s" }}>{a?"✓ ":""}{v}</button>
+              <button type="button" key={v} aria-pressed={a} onClick={()=>toggle(v)} style={{ fontSize:14, padding:"8px 14px", borderRadius:999, cursor:"pointer", background:a?INK:"#fff", color:a?"#fff":MUTED, border:`1px solid ${a?INK:"#C9D2DC"}`, fontFamily:"inherit", transition:"all 0.15s" }}>{a?"✓ ":""}{v}</button>
             );})}
           </div>
         </fieldset>
@@ -334,9 +326,9 @@ export function EventInquiryForm({ defaultExperience, showInterests=false }: { d
       <div><label htmlFor="inq-msg" style={LS}>Tell us about your vision</label>
         <textarea id="inq-msg" maxLength={2000} style={{...IS,minHeight:110,resize:"vertical"}} value={form.message} onChange={set("message")} placeholder="Where would it happen, when, and what are you imagining?"/>
       </div>
-      {error && <p role="alert" style={{ margin:0, padding:"10px 14px", borderRadius:10, background:"rgba(255,107,43,0.12)", border:"0.5px solid rgba(255,107,43,0.4)", color:SAND, fontSize:14 }}>{error} You can also email <a href="mailto:derrest@cityactivations.com" style={{ color:SAND, textDecoration:"underline" }}>derrest@cityactivations.com</a>.</p>}
-      <button type="submit" disabled={loading} aria-busy={loading} style={{ fontSize:15, fontWeight:900, fontStyle:"italic", letterSpacing:"0.06em", textTransform:"uppercase", padding:"15px", borderRadius:100, border:"none", cursor:loading?"wait":"pointer", background:loading?"rgba(33,150,243,0.4)":GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif" }}>
-        {loading?"Sending...":"Submit Inquiry →"}
+      {error && <p role="alert" style={{ margin:0, padding:"10px 14px", borderRadius:10, background:"#FDEBDF", border:"1px solid #F5C3A5", color:INK, fontSize:14 }}>{error} You can also email <a href="mailto:derrest@cityactivations.com" style={{ color:SAND, textDecoration:"underline" }}>derrest@cityactivations.com</a>.</p>}
+      <button type="submit" disabled={loading} aria-busy={loading} style={{ fontSize:16, fontWeight:700, padding:"15px", borderRadius:999, border:"none", cursor:loading?"wait":"pointer", background:loading?"#5B6878":INK, color:"#fff", fontFamily:FONT }}>
+        {loading?"Sending...":"Send request"}
       </button>
       <p style={{ margin:0, fontSize:12, color:DIM, textAlign:"center" }}>We reply within 48 hours. No spam, ever.</p>
     </form>

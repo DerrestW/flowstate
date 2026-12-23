@@ -5,7 +5,7 @@ export default function Page() {
     slug="light-shows"
     title="Light Shows"
     cat="SEASONAL"
-    catColor="#8B3CF7"
+    catColor="#6D28D9"
     tagline="The night belongs to us"
     heroImg="/img-light-show.png"
     galleryImgs={["/img-light-show.png"]}

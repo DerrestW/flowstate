@@ -5,7 +5,7 @@ export default function Page() {
     slug="boat-rentals"
     title="Boat Rentals"
     cat="PERMANENT"
-    catColor="#2196F3"
+    catColor="#1D6FE0"
     tagline="Your waterfront, fully activated"
     heroImg="/img-donut-boat-hut.png"
     galleryImgs={["/img-donut-boat-hut.png"]}

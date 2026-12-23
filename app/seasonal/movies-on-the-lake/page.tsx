@@ -5,7 +5,7 @@ export default function Page() {
     slug="movies-on-the-lake"
     title="Movies on the Lake"
     cat="SEASONAL"
-    catColor="#2196F3"
+    catColor="#1D6FE0"
     tagline="Cinema reimagined on water"
     heroImg="/img-sup-rentals.png"
     galleryImgs={["/img-sup-rentals.png"]}

@@ -5,7 +5,7 @@ export default function Page() {
     slug="triathlons"
     title="Triathlons"
     cat="EVENT"
-    catColor="#2196F3"
+    catColor="#1D6FE0"
     tagline="Swim, bike, run — fully managed"
     heroImg="/img-triathlon.png"
     galleryImgs={["/img-triathlon.png"]}

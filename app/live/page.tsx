@@ -50,10 +50,10 @@ function withLiveStatus<T extends { status: string; event_date?: string | null }
 }
 
 const STATUS_COLORS: Record<string,{bg:string,text:string,dot:string}> = {
-  "NOW OPEN": { bg:"rgba(76,175,80,0.12)", text:"#4CAF50", dot:"#4CAF50" },
-  "UPCOMING": { bg:"rgba(255,152,0,0.12)", text:"#FF9800", dot:"#FF9800" },
-  "SEASONAL": { bg:"rgba(139,60,247,0.12)", text:"#8B3CF7", dot:"#8B3CF7" },
-  "PAST":     { bg:"rgba(226,232,240,0.10)", text:"rgba(226,232,240,0.6)", dot:"rgba(226,232,240,0.6)" },
+  "NOW OPEN": { bg:"rgba(76,175,80,0.12)", text:"#15803D", dot:"#15803D" },
+  "UPCOMING": { bg:"rgba(255,152,0,0.12)", text:"#B45309", dot:"#B45309" },
+  "SEASONAL": { bg:"rgba(139,60,247,0.12)", text:"#6D28D9", dot:"#6D28D9" },
+  "PAST":     { bg:"#E3E8EE", text:"#4A5767", dot:"#5B6878" },
 };
 
 const TABS: { id: string; label: string }[] = [
@@ -112,14 +112,13 @@ export default function LivePage() {
   const emptyText = filter === "PAST" ? "No past events yet." : loaded ? "Nothing here right now — check back soon." : "Loading…";
 
   return (
-    <div style={{ fontFamily:"'Barlow',sans-serif", background:NAVY, color:SAND }}>
+    <div style={{ fontFamily:"'Manrope',sans-serif", background:NAVY, color:SAND }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&display=swap');
         *{box-sizing:border-box;margin:0;padding:0} a{text-decoration:none;color:inherit}
         @media(max-width:768px){
           .live-grid{grid-template-columns:1fr!important}
           .modal-inner{grid-template-columns:1fr!important;max-height:90vh;overflow-y:auto}
-          .modal-sidebar{border-left:none!important;border-top:0.5px solid rgba(226,232,240,0.08)!important;padding:1.5rem!important}
+          .modal-sidebar{border-left:none!important;border-top:0.5px solid #E3E8EE!important;padding:1.5rem!important}
           .live-filters{gap:6px!important}
           .live-filters button{font-size:10px!important;padding:5px 10px!important}
         }
@@ -132,17 +131,17 @@ export default function LivePage() {
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-end", flexWrap:"wrap", gap:"1rem", marginBottom:"2rem" }}>
               <div>
                 <div style={{ display:"inline-flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                  <span style={{ width:8, height:8, borderRadius:"50%", background:"#4CAF50", display:"inline-block", boxShadow:"0 0 0 3px rgba(76,175,80,0.25)" }}/>
-                  <span style={{ fontSize:11, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", color:"#4CAF50" }}>Live Now</span>
+                  <span style={{ width:8, height:8, borderRadius:"50%", background:"#15803D", display:"inline-block", boxShadow:"0 0 0 3px rgba(76,175,80,0.25)" }}/>
+                  <span style={{ fontSize:11, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", color:"#15803D" }}>Live Now</span>
                 </div>
-                <h1 style={{ ...DC, fontSize:"clamp(36px,7vw,68px)", lineHeight:0.9, letterSpacing:2 }}>LIVE EXPERIENCES</h1>
-                <p style={{ fontSize:15, color:MUTED, marginTop:"0.75rem", fontWeight:300, maxWidth:480 }}>Currently operating FlowState experiences you can visit, book, or attend.</p>
+                <h1 style={{ ...DC, fontSize:"clamp(36px,7vw,68px)", lineHeight:1.08, letterSpacing:"-0.03em" }}>Live experiences</h1>
+                <p style={{ fontSize:15, color:MUTED, marginTop:"0.75rem", fontWeight:400, maxWidth:480 }}>Currently operating City Activations experiences you can visit, book, or attend.</p>
               </div>
             </div>
             {/* Filters */}
             <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:"2rem" }} className="live-filters">
               {TABS.map(({ id: f, label })=>(
-                <button key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f} style={{ fontSize:11, padding:"7px 16px", borderRadius:100, border:"0.5px solid", background:filter===f?GRAD:"transparent", color:filter===f?"#fff":MUTED, borderColor:filter===f?"transparent":"rgba(226,232,240,0.15)", cursor:"pointer", fontFamily:"inherit", fontWeight:filter===f?700:400, letterSpacing:"0.04em", textTransform:"uppercase" }}>{label}</button>
+                <button key={f} onClick={()=>setFilter(f)} aria-pressed={filter===f} style={{ fontSize:11, padding:"7px 16px", borderRadius:999, border:"0.5px solid", background:filter===f?GRAD:"transparent", color:filter===f?"#fff":MUTED, borderColor:filter===f?"transparent":"#E3E8EE", cursor:"pointer", fontFamily:"inherit", fontWeight:filter===f?700:400, letterSpacing:"0.04em", textTransform:"uppercase" }}>{label}</button>
               ))}
             </div>
 
@@ -155,19 +154,19 @@ export default function LivePage() {
                 const sc = STATUS_COLORS[exp.status] || STATUS_COLORS["UPCOMING"];
                 const pricing = Array.isArray(exp.pricing) ? exp.pricing : [];
                 return (
-                  <div key={exp.id} onClick={()=>setSelected(exp)} style={{ opacity: exp.status==="PAST" ? 0.75 : 1, background:NAVY_CARD, borderRadius:16, overflow:"hidden", border:"0.5px solid rgba(226,232,240,0.08)", cursor:"pointer", transition:"transform 0.2s, border-color 0.2s" }}
+                  <div key={exp.id} onClick={()=>setSelected(exp)} style={{ opacity: exp.status==="PAST" ? 0.75 : 1, background:NAVY_CARD, borderRadius:16, overflow:"hidden", border:"0.5px solid #E3E8EE", cursor:"pointer", transition:"transform 0.2s, border-color 0.2s" }}
                     onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.transform="translateY(-4px)";(e.currentTarget as HTMLElement).style.borderColor=BLUE+"40";}}
-                    onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.transform="translateY(0)";(e.currentTarget as HTMLElement).style.borderColor="rgba(226,232,240,0.08)";}}>
+                    onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.transform="translateY(0)";(e.currentTarget as HTMLElement).style.borderColor="#E3E8EE";}}>
                     <div style={{ height:220, overflow:"hidden", position:"relative" }}>
                       <img src={exp.hero_image} alt={exp.title} style={{ width:"100%", height:"100%", objectFit:"cover", transition:"transform 0.4s" }} onMouseEnter={e=>(e.target as HTMLElement).style.transform="scale(1.05)"} onMouseLeave={e=>(e.target as HTMLElement).style.transform="scale(1)"}/>
                       <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(30,42,63,0.85) 0%, transparent 60%)" }}/>
                       <div style={{ position:"absolute", top:14, left:14, display:"flex", gap:8 }}>
-                        <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:100, background:sc.bg, color:sc.text }}>{exp.status}</span>
-                        <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:100, background:"rgba(226,232,240,0.1)", color:MUTED }}>{exp.type}</span>
+                        <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:999, background:sc.bg, color:sc.text }}>{exp.status}</span>
+                        <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:999, background:"#E3E8EE", color:MUTED }}>{exp.type}</span>
                       </div>
                     </div>
                     <div style={{ padding:"1.25rem" }}>
-                      <h3 style={{ ...DC, fontSize:22, letterSpacing:0.5, marginBottom:6 }}>{exp.title}</h3>
+                      <h3 style={{ ...DC, fontSize:22, letterSpacing:"-0.03em", marginBottom:6 }}>{exp.title}</h3>
                       <div style={{ fontSize:13, color:MUTED, marginBottom:6 }}>📍 {exp.location}</div>
                       {exp.event_date && <div style={{ fontSize:12, color:ORANGE, fontWeight:700, marginBottom:6 }}>📅 {exp.event_date}</div>}
                       {exp.open_since && <div style={{ fontSize:12, color:MUTED, marginBottom:6 }}>🗓 Open since {exp.open_since}</div>}
@@ -175,12 +174,12 @@ export default function LivePage() {
                       {pricing.length > 0 && (
                         <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginBottom:"1rem" }}>
                           {pricing.slice(0,2).map((p:any) => (
-                            <span key={p.name} style={{ fontSize:10, padding:"3px 10px", borderRadius:100, background:"rgba(33,150,243,0.1)", color:BLUE, border:"0.5px solid rgba(33,150,243,0.25)" }}>{p.name}: {p.price}</span>
+                            <span key={p.name} style={{ fontSize:10, padding:"3px 10px", borderRadius:999, background:"rgba(33,150,243,0.1)", color:BLUE, border:"0.5px solid rgba(33,150,243,0.25)" }}>{p.name}: {p.price}</span>
                           ))}
                           {pricing.length > 2 && <span style={{ fontSize:10, color:DIM }}>+{pricing.length-2} more</span>}
                         </div>
                       )}
-                      <button style={{ width:"100%", fontSize:13, fontWeight:700, fontStyle:"italic", padding:"10px", borderRadius:100, background:GRAD, color:"#fff", border:"none", fontFamily:"'Barlow Condensed',sans-serif", cursor:"pointer" }}>
+                      <button style={{ width:"100%", fontSize:13, fontWeight:700, padding:"10px", borderRadius:999, background:GRAD, color:"#fff", border:"none", fontFamily:"'Manrope',sans-serif", cursor:"pointer" }}>
                         {exp.status==="PAST" ? "See Recap →" : "View Details →"}
                       </button>
                     </div>
@@ -188,9 +187,9 @@ export default function LivePage() {
                 );
               })}
               {/* CTA card */}
-              {filter !== "PAST" && <div style={{ background:"transparent", borderRadius:16, border:"1.5px dashed rgba(226,232,240,0.12)", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"2.5rem 1.5rem", textAlign:"center", gap:"1rem", minHeight:300 }}>
-                <div style={{ ...DC, fontSize:28, letterSpacing:1, color:DIM }}>YOUR CITY</div>
-                <p style={{ fontSize:14, color:DIM, fontWeight:300 }}>Want to add an experience to your waterfront or venue?</p>
+              {filter !== "PAST" && <div style={{ background:"transparent", borderRadius:16, border:"1.5px dashed #E3E8EE", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"2.5rem 1.5rem", textAlign:"center", gap:"1rem", minHeight:300 }}>
+                <div style={{ ...DC, fontSize:28, letterSpacing:"-0.03em", color:DIM }}>Your city</div>
+                <p style={{ fontSize:14, color:DIM, fontWeight:400 }}>Want to add an experience to your waterfront or venue?</p>
                 <GradientBtn href="/#contact">Get a Quote</GradientBtn>
               </div>}
             </div>
@@ -201,7 +200,7 @@ export default function LivePage() {
       {/* Detail Modal - mobile optimized */}
       {selected && (
         <div onClick={()=>setSelected(null)} style={{ position:"fixed", inset:0, background:"rgba(17,24,39,0.92)", zIndex:9999, display:"flex", alignItems:"center", justifyContent:"center", padding:"1rem", overflowY:"auto" }}>
-          <div onClick={e=>e.stopPropagation()} style={{ width:"100%", maxWidth:920, background:NAVY_MID, borderRadius:20, overflow:"hidden", border:"0.5px solid rgba(226,232,240,0.1)", maxHeight:"92vh", overflowY:"auto" }}>
+          <div onClick={e=>e.stopPropagation()} style={{ width:"100%", maxWidth:920, background:NAVY_MID, borderRadius:20, overflow:"hidden", border:"0.5px solid #E3E8EE", maxHeight:"92vh", overflowY:"auto" }}>
             <div style={{ display:"grid", gridTemplateColumns:"1fr 320px" }} className="modal-inner">
               {/* Left */}
               <div style={{ padding:"1.5rem" }}>
@@ -209,17 +208,17 @@ export default function LivePage() {
                 <div style={{ borderRadius:12, overflow:"hidden", height:280, marginBottom:"0.75rem", position:"relative" }}>
                   <img src={selected.hero_image} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
                   <div style={{ position:"absolute", top:14, left:14, display:"flex", gap:8 }}>
-                    {(() => { const sc=STATUS_COLORS[selected.status]||STATUS_COLORS["UPCOMING"]; return <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:100, background:sc.bg, color:sc.text }}>{selected.status}</span>; })()}
+                    {(() => { const sc=STATUS_COLORS[selected.status]||STATUS_COLORS["UPCOMING"]; return <span style={{ fontSize:10, fontWeight:700, padding:"4px 12px", borderRadius:999, background:sc.bg, color:sc.text }}>{selected.status}</span>; })()}
                   </div>
                 </div>
-                <h2 style={{ fontSize:13, fontWeight:700, letterSpacing:1, marginBottom:"1rem", color:SAND }}>ABOUT THIS ACTIVATION</h2>
-                <p style={{ fontSize:14, color:MUTED, lineHeight:1.75, marginBottom:"1.5rem", fontWeight:300 }}>{selected.description}</p>
+                <h2 style={{ fontSize:13, fontWeight:700, letterSpacing:1, marginBottom:"1rem", color:SAND }}>About this activation</h2>
+                <p style={{ fontSize:14, color:MUTED, lineHeight:1.75, marginBottom:"1.5rem", fontWeight:400 }}>{selected.description}</p>
                 {Array.isArray(selected.features) && selected.features.length > 0 && (
                   <div>
-                    <h2 style={{ fontSize:13, fontWeight:700, letterSpacing:1, marginBottom:"1rem", color:SAND }}>WHAT'S AVAILABLE</h2>
+                    <h2 style={{ fontSize:13, fontWeight:700, letterSpacing:1, marginBottom:"1rem", color:SAND }}>What's available</h2>
                     <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"0.5rem" }}>
                       {selected.features.map((f:string) => (
-                        <div key={f} style={{ display:"flex", gap:8, alignItems:"flex-start", fontSize:13, color:MUTED, fontWeight:300 }}>
+                        <div key={f} style={{ display:"flex", gap:8, alignItems:"flex-start", fontSize:13, color:MUTED, fontWeight:400 }}>
                           <span style={{ color:BLUE, flexShrink:0, marginTop:2 }}>✓</span>{f}
                         </div>
                       ))}
@@ -228,24 +227,24 @@ export default function LivePage() {
                 )}
               </div>
               {/* Right sidebar */}
-              <div style={{ background:NAVY_CARD, padding:"1.5rem", borderLeft:"0.5px solid rgba(226,232,240,0.06)" }} className="modal-sidebar">
-                <h1 style={{ ...DC, fontSize:24, lineHeight:1, letterSpacing:0.5, marginBottom:"0.5rem" }}>{selected.title}</h1>
+              <div style={{ background:NAVY_CARD, padding:"1.5rem", borderLeft:"0.5px solid #E3E8EE" }} className="modal-sidebar">
+                <h1 style={{ ...DC, fontSize:24, lineHeight:1, letterSpacing:"-0.03em", marginBottom:"0.5rem" }}>{selected.title}</h1>
                 <div style={{ fontSize:13, color:MUTED, marginBottom:3 }}>📍 {selected.location}</div>
                 <div style={{ fontSize:11, color:DIM, marginBottom:"1.5rem" }}>{selected.address}</div>
                 {selected.open_since && (
                   <div style={{ padding:"0.875rem 0", borderBottom:BORDER, marginBottom:"0.875rem" }}>
-                    <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.06em", textTransform:"uppercase", color:DIM, marginBottom:3 }}>Open Since</div>
+                    <div style={{ fontSize:10, fontWeight:700, color:DIM, marginBottom:3 }}>Open Since</div>
                     <div style={{ fontSize:14, fontWeight:700, color:SAND }}>{selected.open_since}</div>
                   </div>
                 )}
                 {selected.event_date && (
                   <div style={{ padding:"0.875rem 0", borderBottom:BORDER, marginBottom:"0.875rem" }}>
-                    <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.06em", textTransform:"uppercase", color:DIM, marginBottom:3 }}>Event Date</div>
+                    <div style={{ fontSize:10, fontWeight:700, color:DIM, marginBottom:3 }}>Event Date</div>
                     <div style={{ fontSize:14, fontWeight:700, color:SAND }}>{selected.event_date}</div>
                   </div>
                 )}
                 {(selected.hours_day || selected.hours_days || selected.hours_time) && <div style={{ padding:"0.875rem 0", borderBottom:BORDER, marginBottom:"0.875rem" }}>
-                  <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.06em", textTransform:"uppercase", color:DIM, marginBottom:6 }}>Hours</div>
+                  <div style={{ fontSize:10, fontWeight:700, color:DIM, marginBottom:6 }}>Hours</div>
                   <div style={{ display:"flex", justifyContent:"space-between", fontSize:13 }}>
                     <span style={{ color:MUTED }}>{selected.hours_days || selected.hours_day}</span>
                     <span style={{ fontWeight:600, color:SAND }}>{selected.hours_time}</span>
@@ -253,7 +252,7 @@ export default function LivePage() {
                 </div>}
                 {Array.isArray(selected.pricing) && selected.pricing.length > 0 && (
                   <div style={{ padding:"0.875rem 0", borderBottom:BORDER, marginBottom:"1.25rem" }}>
-                    <div style={{ fontSize:10, fontWeight:700, letterSpacing:"0.06em", textTransform:"uppercase", color:DIM, marginBottom:10 }}>Pricing</div>
+                    <div style={{ fontSize:10, fontWeight:700, color:DIM, marginBottom:10 }}>Pricing</div>
                     {selected.pricing.map((p:any) => (
                       <div key={p.name} style={{ display:"flex", justifyContent:"space-between", gap:12, marginBottom:8, fontSize:13 }}>
                         <span style={{ color:MUTED }}>{p.name}</span>
@@ -266,25 +265,25 @@ export default function LivePage() {
                 )}
                 <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
                   {selected.status === "PAST" ? (
-                    <div style={{ textAlign:"center", fontSize:13, fontWeight:700, padding:"12px", borderRadius:100, border:"0.5px solid rgba(226,232,240,0.15)", color:DIM }}>This event has ended</div>
+                    <div style={{ textAlign:"center", fontSize:13, fontWeight:700, padding:"12px", borderRadius:999, border:"0.5px solid #E3E8EE", color:DIM }}>This event has ended</div>
                   ) : selected.ticket_url ? (
-                    <a href={selected.ticket_url} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:14, fontWeight:900, fontStyle:"italic", padding:"12px", borderRadius:100, background:GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif", textDecoration:"none" }}>
+                    <a href={selected.ticket_url} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:14, fontWeight:700, padding:"12px", borderRadius:999, background:GRAD, color:"#fff", fontFamily:"'Manrope',sans-serif", textDecoration:"none" }}>
                       🎟 Buy Tickets →
                     </a>
                   ) : (
-                    <a href="/#contact" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:14, fontWeight:900, fontStyle:"italic", padding:"12px", borderRadius:100, background:GRAD, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif", textDecoration:"none" }}>
+                    <a href="/#contact" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:14, fontWeight:700, padding:"12px", borderRadius:999, background:GRAD, color:"#fff", fontFamily:"'Manrope',sans-serif", textDecoration:"none" }}>
                       Get Notified
                     </a>
                   )}
                   {EVENT_PAGES[slugify(selected.title)] && (
-                    <a href={EVENT_PAGES[slugify(selected.title)]} style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:13, fontWeight:700, padding:"10px", borderRadius:100, border:"0.5px solid rgba(33,150,243,0.5)", color:SAND, textDecoration:"none" }}>
+                    <a href={EVENT_PAGES[slugify(selected.title)]} style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:13, fontWeight:700, padding:"10px", borderRadius:999, border:"0.5px solid rgba(33,150,243,0.5)", color:SAND, textDecoration:"none" }}>
                       Full event page →
                     </a>
                   )}
-                  <a href={`https://maps.google.com?q=${encodeURIComponent(selected.address||selected.location)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:13, fontWeight:600, padding:"10px", borderRadius:100, border:"0.5px solid rgba(226,232,240,0.2)", color:MUTED, textDecoration:"none" }}>
+                  <a href={`https://maps.google.com?q=${encodeURIComponent(selected.address||selected.location)}`} target="_blank" rel="noopener noreferrer" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:13, fontWeight:600, padding:"10px", borderRadius:999, border:"0.5px solid #E3E8EE", color:MUTED, textDecoration:"none" }}>
                     📍 Get Directions
                   </a>
-                  <button onClick={()=>setSelected(null)} style={{ fontSize:12, padding:"8px", borderRadius:100, border:"0.5px solid rgba(226,232,240,0.15)", background:"transparent", color:DIM, cursor:"pointer", fontFamily:"inherit" }}>Close</button>
+                  <button onClick={()=>setSelected(null)} style={{ fontSize:12, padding:"8px", borderRadius:999, border:"0.5px solid #E3E8EE", background:"transparent", color:DIM, cursor:"pointer", fontFamily:"inherit" }}>Close</button>
                 </div>
               </div>
             </div>

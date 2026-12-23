@@ -5,7 +5,7 @@ export default function Page() {
     slug="crawfish-festival"
     title="Crawfish Festivals"
     cat="SEASONAL"
-    catColor="#FF6B2B"
+    catColor="#C2410C"
     tagline="Full production, full pots"
     heroImg="/img-color-run-1.png"
     galleryImgs={["/img-color-run-1.png"]}

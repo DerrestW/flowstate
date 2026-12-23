@@ -3,21 +3,21 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FlowState Experiences — City Activation Partner",
-  description: "FlowState activates cities — outdoor events, destination marketing, and permanent waterfront experiences. Urban Slide, crawfish festivals, color runs, and more. Based in Houston, TX.",
+  title: "City Activations — Events, Waterfront Programs and Consulting for Cities",
+  description: "We help cities turn public space into public life: signature events, waterfront programs, feasibility studies and DMO marketing for city governments, parks departments and tourism partners. Houston, TX.",
   metadataBase: new URL("https://cityactivations.com"),
   openGraph: {
-    title: "FlowState Experiences — City Activation Partner",
-    description: "We bring the crowd, then the experience. Full-funnel city activation: event operations + destination marketing.",
+    title: "City Activations",
+    description: "Signature events, waterfront programs and consulting for cities, parks departments and DMOs.",
     url: "https://cityactivations.com",
-    siteName: "FlowState Experiences",
+    siteName: "City Activations",
     images: [{ url: "/img-urban-slide.png", width: 1200, height: 630 }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "FlowState Experiences",
-    description: "City activation partner — events, marketing, waterfront experiences.",
+    title: "City Activations",
+    description: "Events, waterfront programs and consulting for cities.",
     images: ["/img-urban-slide.png"],
   },
   icons: {

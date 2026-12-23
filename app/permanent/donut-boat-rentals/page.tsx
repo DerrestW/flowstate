@@ -5,7 +5,7 @@ export default function Page() {
     slug="donut-boat"
     title="Donut Boat Rentals"
     cat="PERMANENT"
-    catColor="#FF6B2B"
+    catColor="#C2410C"
     tagline="Most-photographed rental on water"
     heroImg="/img-donut-boat.png"
     galleryImgs={["/img-donut-boat.png", "/img-donut-boat-hut.png"]}

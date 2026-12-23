@@ -5,7 +5,7 @@ export default function Page() {
     slug="5k-events"
     title="5K and Marathons"
     cat="EVENT"
-    catColor="#8B3CF7"
+    catColor="#6D28D9"
     tagline="Community at full speed"
     heroImg="/img-color-run-2.png"
     galleryImgs={["/img-color-run-2.png"]}

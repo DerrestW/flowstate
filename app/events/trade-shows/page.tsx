@@ -5,7 +5,7 @@ export default function Page() {
     slug="trade-shows"
     title="Trade Shows"
     cat="EVENT"
-    catColor="#8B3CF7"
+    catColor="#6D28D9"
     tagline="Your brand on the floor"
     heroImg="/img-trade-show.png"
     galleryImgs={["/img-trade-show.png"]}

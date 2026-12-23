@@ -40,7 +40,7 @@ const jsonLd = {
   },
   organizer: [
     { "@type": "Organization", name: "Lake Austin Lights", url: E.website },
-    { "@type": "Organization", name: "FlowState Experiences", url: "https://cityactivations.com" },
+    { "@type": "Organization", name: "City Activations", url: "https://cityactivations.com" },
   ],
   offers: [...E.tickets, ...E.privateBoats.map(b => ({ ...b, name: `Private boat — ${b.name}` }))].map(t => ({
     "@type": "Offer",
@@ -52,38 +52,37 @@ const jsonLd = {
   })),
 };
 
-const btn = (bg: string): React.CSSProperties => ({ display:"inline-flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:15, fontWeight:900, fontStyle:"italic", letterSpacing:"0.04em", textTransform:"uppercase", padding:"14px 28px", borderRadius:100, background:bg, color:"#fff", fontFamily:"'Barlow Condensed',sans-serif", textDecoration:"none" });
-const label: React.CSSProperties = { fontSize:11, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", color:DIM, marginBottom:8 };
+const btn = (bg: string): React.CSSProperties => ({ display:"inline-flex", alignItems:"center", justifyContent:"center", gap:8, fontSize:15, fontWeight:700, padding:"14px 28px", borderRadius:999, background:bg, color:"#fff", fontFamily:"'Manrope',sans-serif", textDecoration:"none" });
+const label: React.CSSProperties = { fontSize:14, fontWeight:700, color:DIM, marginBottom:8 };
 
 export default function LakeAustinLightsPage() {
   return (
-    <div style={{ fontFamily:"'Barlow',sans-serif", background:NAVY, color:SAND }}>
+    <div style={{ fontFamily:"'Manrope',sans-serif", background:NAVY, color:SAND }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&display=swap');
         *{box-sizing:border-box;margin:0;padding:0} a{color:inherit}
         @media(max-width:860px){ .lal-grid{grid-template-columns:1fr!important} .lal-gallery{grid-template-columns:1fr 1fr!important} }
       `}</style>
       <SiteNav/>
 
       {/* Hero */}
-      <header style={{ position:"relative", minHeight:"82vh", display:"flex", alignItems:"flex-end", padding:"8rem 1.5rem 4rem", overflow:"hidden" }}>
+      <header style={{ position:"relative", minHeight:"82vh", display:"flex", alignItems:"flex-end", padding:"8rem 1.5rem 4rem", overflow:"hidden", color:"#fff" }}>
         <img src={E.heroImage} alt="The illuminated Lake Austin Lights tunnel and boats reflected on Lake Austin" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 35%" }}/>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(17,24,39,0.97) 15%, rgba(17,24,39,0.6) 55%, rgba(17,24,39,0.45))" }}/>
+        <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(10,18,32,0.95) 10%, rgba(10,18,32,0.55) 55%, rgba(10,18,32,0.35))" }}/>
         <div style={{ position:"relative", maxWidth:1100, margin:"0 auto", width:"100%" }}>
-          <nav aria-label="Breadcrumb" style={{ fontSize:12, color:MUTED, marginBottom:14 }}>
-            <Link href="/" style={{ textDecoration:"none" }}>Home</Link> / <Link href="/live" style={{ textDecoration:"none" }}>Live</Link> / <span style={{ color:SAND }}>{E.name}</span>
+          <nav aria-label="Breadcrumb" style={{ fontSize:13, color:"#DCE3EC", marginBottom:14 }}>
+            <Link href="/" style={{ textDecoration:"none" }}>Home</Link> / <Link href="/live" style={{ textDecoration:"none" }}>Live</Link> / <span style={{ color:"#fff" }}>{E.name}</span>
           </nav>
-          <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"6px 14px", borderRadius:100, background:"rgba(255,107,43,0.15)", border:"0.5px solid rgba(255,107,43,0.4)", fontSize:12, fontWeight:700, color:"#FFB089", marginBottom:16 }}>
+          <div style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"6px 14px", borderRadius:999, background:"rgba(255,107,43,0.15)", border:"0.5px solid rgba(255,107,43,0.4)", fontSize:12, fontWeight:700, color:"#FFD2BC", marginBottom:16 }}>
             🎄 {E.datesLabel} · Austin, TX
           </div>
-          <h1 style={{ ...DC, fontSize:"clamp(44px,9vw,104px)", lineHeight:0.9, letterSpacing:1 }}>LAKE AUSTIN<br/><span style={{ background:GRAD, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>LIGHTS</span></h1>
-          <p style={{ fontSize:"clamp(16px,2.4vw,20px)", color:"rgba(241,245,249,0.85)", maxWidth:620, margin:"1rem 0 1.75rem", lineHeight:1.6, fontWeight:300 }}>{E.tagline} A 45-minute holiday boat cruise from Hula Hut through floating tunnels of light.</p>
+          <h1 style={{ ...DC, color:"#fff", fontSize:"clamp(44px,9vw,104px)", lineHeight:1.08, letterSpacing:"-0.03em" }}>Lake Austin Lights</h1>
+          <p style={{ fontSize:"clamp(16px,2.4vw,20px)", color:"rgba(241,245,249,0.85)", maxWidth:620, margin:"1rem 0 1.75rem", lineHeight:1.6, fontWeight:400 }}>{E.tagline} A 45-minute holiday boat cruise from Hula Hut through floating tunnels of light.</p>
           <div style={{ display:"flex", gap:12, flexWrap:"wrap" }}>
-            <a href={E.ticketsUrl} target="_blank" rel="noopener noreferrer" style={btn(GRAD)}>🎟 Buy Tickets →</a>
-            <a href={E.privateUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn("transparent"), border:"1px solid rgba(241,245,249,0.4)" }}>Book a Private Boat</a>
+            <a href={E.ticketsUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn("#fff"), color:"#0F1B2D" }}>🎟 Buy Tickets →</a>
+            <a href={E.privateUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn("transparent"), border:"1px solid rgba(255,255,255,0.5)" }}>Book a Private Boat</a>
           </div>
-          <p style={{ fontSize:13, color:"#FFB089", marginTop:14, fontWeight:600 }}>{E.onSale}</p>
+          <p style={{ fontSize:14, color:"#FFD2BC", marginTop:14, fontWeight:600 }}>{E.onSale}</p>
         </div>
       </header>
 
@@ -91,8 +90,8 @@ export default function LakeAustinLightsPage() {
       <main style={{ padding:"4rem 1.5rem" }}>
         <div className="lal-grid" style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1.4fr 1fr", gap:"2.5rem" }}>
           <section>
-            <h2 style={{ ...DC, fontSize:36, letterSpacing:0.5, marginBottom:"1rem" }}>THE CRUISE</h2>
-            <p style={{ fontSize:16, color:MUTED, lineHeight:1.8, fontWeight:300, marginBottom:"1.75rem" }}>{E.description}</p>
+            <h2 style={{ ...DC, fontSize:36, letterSpacing:"-0.03em", marginBottom:"1rem" }}>The cruise</h2>
+            <p style={{ fontSize:16, color:MUTED, lineHeight:1.8, fontWeight:400, marginBottom:"1.75rem" }}>{E.description}</p>
             <div style={label}>What&apos;s included</div>
             <ul style={{ listStyle:"none", display:"grid", gap:10, marginBottom:"2rem" }}>
               {E.included.map(i => <li key={i} style={{ display:"flex", gap:10, fontSize:15, color:SAND }}><span style={{ color:BLUE }}>✓</span>{i}</li>)}
@@ -103,27 +102,27 @@ export default function LakeAustinLightsPage() {
           </section>
 
           <aside style={{ display:"flex", flexDirection:"column", gap:"1.25rem" }}>
-            <div style={{ background:NAVY_CARD, borderRadius:16, padding:"1.5rem", border:"0.5px solid rgba(226,232,240,0.08)" }}>
+            <div style={{ background:NAVY_CARD, borderRadius:16, padding:"1.5rem", border:"0.5px solid #E3E8EE" }}>
               <div style={label}>Individual tickets</div>
               {E.tickets.map(t => (
-                <div key={t.name} style={{ display:"flex", justifyContent:"space-between", fontSize:15, padding:"8px 0", borderBottom:"0.5px solid rgba(226,232,240,0.06)" }}>
+                <div key={t.name} style={{ display:"flex", justifyContent:"space-between", fontSize:15, padding:"8px 0", borderBottom:"0.5px solid #E3E8EE" }}>
                   <span style={{ color:MUTED }}>{t.name}</span><strong style={{ color:SAND }}>{t.price}</strong>
                 </div>
               ))}
               <a href={E.ticketsUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn(GRAD), width:"100%", marginTop:"1.25rem" }}>Buy Tickets →</a>
             </div>
 
-            <div style={{ background:NAVY_CARD, borderRadius:16, padding:"1.5rem", border:"0.5px solid rgba(226,232,240,0.08)" }}>
+            <div style={{ background:NAVY_CARD, borderRadius:16, padding:"1.5rem", border:"0.5px solid #E3E8EE" }}>
               <div style={label}>Private boats</div>
               {E.privateBoats.map(t => (
-                <div key={t.name} style={{ display:"flex", justifyContent:"space-between", fontSize:15, padding:"8px 0", borderBottom:"0.5px solid rgba(226,232,240,0.06)" }}>
+                <div key={t.name} style={{ display:"flex", justifyContent:"space-between", fontSize:15, padding:"8px 0", borderBottom:"0.5px solid #E3E8EE" }}>
                   <span style={{ color:MUTED }}>{t.name}</span><strong style={{ color:SAND }}>{t.price}</strong>
                 </div>
               ))}
               <a href={E.privateUrl} target="_blank" rel="noopener noreferrer" style={{ ...btn(ORANGE), width:"100%", marginTop:"1.25rem" }}>Book a Private Boat →</a>
             </div>
 
-            <div style={{ background:NAVY_MID, borderRadius:16, padding:"1.5rem", border:"0.5px solid rgba(226,232,240,0.08)", fontSize:14, color:MUTED, lineHeight:1.7 }}>
+            <div style={{ background:NAVY_MID, borderRadius:16, padding:"1.5rem", border:"0.5px solid #E3E8EE", fontSize:14, color:MUTED, lineHeight:1.7 }}>
               <div style={label}>When &amp; where</div>
               <p><strong style={{ color:SAND }}>{E.datesLabel}</strong></p>
               <p>{E.duration} · {E.arrive}</p>
@@ -139,8 +138,8 @@ export default function LakeAustinLightsPage() {
       <section style={{ padding:"0 1.5rem 5rem" }}>
         <div style={{ maxWidth:1100, margin:"0 auto", borderRadius:20, padding:"2.5rem", background:NAVY_MID, display:"flex", justifyContent:"space-between", alignItems:"center", gap:"1.5rem", flexWrap:"wrap" }}>
           <div>
-            <div style={{ ...DC, fontSize:30 }}>WANT A LIGHT SHOW IN YOUR CITY?</div>
-            <p style={{ color:MUTED, marginTop:6 }}>FlowState produces waterfront and holiday light activations for cities and venues.</p>
+            <div style={{ ...DC, fontSize:30 }}>Want a light show in your city?</div>
+            <p style={{ color:MUTED, marginTop:6 }}>City Activations produces waterfront and holiday light activations for cities and venues.</p>
           </div>
           <Link href="/#contact" style={btn(GRAD)}>Get a Quote</Link>
         </div>

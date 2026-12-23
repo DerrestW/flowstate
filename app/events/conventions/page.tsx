@@ -5,7 +5,7 @@ export default function Page() {
     slug="conventions"
     title="Conventions"
     cat="EVENT"
-    catColor="#2196F3"
+    catColor="#1D6FE0"
     tagline="Where ideas meet scale"
     heroImg="/img-convention.png"
     galleryImgs={["/img-convention.png", "/img-trade-show.png"]}

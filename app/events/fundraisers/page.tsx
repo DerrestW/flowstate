@@ -5,7 +5,7 @@ export default function Page() {
     slug="fundraisers"
     title="Fundraisers"
     cat="EVENT"
-    catColor="#FF6B2B"
+    catColor="#C2410C"
     tagline="Raise more. Give more."
     heroImg="/img-fundraiser.png"
     galleryImgs={["/img-fundraiser.png"]}
